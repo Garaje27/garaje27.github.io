@@ -469,18 +469,21 @@ function grafica(i,ks){
  const anos={};const vistos=new Set();
  ks.forEach(k=>{if(vistos.has(k[0]))return;vistos.add(k[0]);const n=D.NT[i+"_"+k[0]];const y=String(TN(k[0])).slice(0,4);
   const a=anos[y]=anos[y]||{t:y,ss:[]};const cls=rc[k[0]]||{[k[1]]:1};a.ss.push({g:TG(k[0]),tn:TN(k[0]),n,cls,nr:Object.values(cls).reduce((x,z)=>x+z,0)})});
- const pts=Object.values(anos).filter(a=>a.ss.some(z=>z.n!=null)).sort((a,b)=>a.t-b.t).map(a=>{const tot=a.ss.reduce((x,z)=>x+z.nr,0);const vs=a.ss.filter(z=>z.n!=null);const n=Math.round(vs.reduce((x,z)=>x+z.n*z.nr,0)/vs.reduce((x,z)=>x+z.nr,0));
-  const seg=[];a.ss.forEach(z=>Object.entries(z.cls).sort((p,q)=>q[1]-p[1]).forEach(([c,k])=>seg.push({c,f:k/tot})));return {t:a.t,n,ss:a.ss,seg}});
- if(!pts.length)return "";
+ const pts=Object.values(anos).sort((a,b)=>a.t-b.t).map(a=>{const tot=a.ss.reduce((x,z)=>x+z.nr,0);const vs=a.ss.filter(z=>z.n!=null);const inc=!vs.length;const n=inc?null:Math.round(vs.reduce((x,z)=>x+z.n*z.nr,0)/vs.reduce((x,z)=>x+z.nr,0));
+  const seg=[];a.ss.forEach(z=>Object.entries(z.cls).sort((p,q)=>q[1]-p[1]).forEach(([c,k])=>seg.push({c,f:k/tot})));return {t:a.t,n,inc,ss:a.ss,seg}});
+ if(!pts.some(p=>!p.inc))return "";
  const bw=46,H=180,top=18,bot=26,W=Math.max(300,pts.length*bw+30),max=100,y=v=>top+(H-top-bot)*(1-v/max);
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Nota por temporada">`;
  for(let g=0;g<=max;g+=max/2)s+=`<line class="eje" x1="26" x2="${W}" y1="${y(g)}" y2="${y(g)}"/><text class="lb" x="22" y="${y(g)+4}" text-anchor="end">${g}</text>`;
- pts.forEach((p,k)=>{const x=30+k*bw+6,w=bw-12,h=y(0)-y(p.n);const tip=p.ss.map(z=>`${z.g} ${z.tn} · ${Object.keys(z.cls).join(" / ")}: ${z.n==null?"sin nota (pocas carreras)":z.n} (${z.nr} carr.)`).join("\n")+(p.ss.filter(z=>z.n!=null).length>1?`\nMedia por carreras: ${p.n}`:"");
+ pts.forEach((p,k)=>{const x=30+k*bw+6,w=bw-12,h=p.inc?0:y(0)-y(p.n);const tip=p.ss.map(z=>`${z.g} ${z.tn} · ${Object.keys(z.cls).join(" / ")}: ${z.n==null?"sin nota (pocas carreras)":z.n} (${z.nr} carr.)`).join("\n")+(p.ss.filter(z=>z.n!=null).length>1?`\nMedia por carreras: ${p.n}`:"");
+  if(p.inc){   // temporada sin el mínimo de carreras: media barra rayada, como «sin completar»
+   const yh=y(max/2),hh=y(0)-yh,col=cc(p.seg[0]?p.seg[0].c:"");
+   s+=`<g><title>${esc(p.ss.map(z=>`${z.g} ${z.tn} · ${Object.keys(z.cls).join(" / ")}: sin nota, no llegó al mínimo de carreras (${z.nr} carr.)`).join("\n"))}</title><defs><pattern id="gr${i}_${k}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${col}" fill-opacity=".18"/><rect width="3" height="7" fill="${col}" fill-opacity=".85"/></pattern></defs><rect x="${x}" y="${yh}" width="${w}" height="${hh}" rx="3" fill="url(#gr${i}_${k})" stroke="${col}" stroke-opacity=".7" stroke-dasharray="3 2"/></g><text class="vl" x="${x+w/2}" y="${yh-4}" text-anchor="middle" style="fill:var(--mute)">–</text><text class="lb" x="${x+w/2}" y="${H-8}" text-anchor="middle">${esc(p.t)}</text>`;return}
   s+=`<g><title>${esc(tip)}</title><clipPath id="gb${i}_${k}"><rect x="${x}" y="${y(p.n)}" width="${w}" height="${h}" rx="3"/></clipPath><g clip-path="url(#gb${i}_${k})">`;
   let yy=y(p.n);p.seg.forEach(sg=>{const hh=h*sg.f;s+=`<rect x="${x}" y="${yy}" width="${w}" height="${hh+0.5}" fill="${cc(sg.c)}"/>`;yy+=hh});
   s+=`</g></g><text class="vl" x="${x+w/2}" y="${y(p.n)-4}" text-anchor="middle" style="fill:${NC(p.n)}">${p.n}</text><text class="lb" x="${x+w/2}" y="${H-8}" text-anchor="middle">${esc(p.t)}</text>`});
  const mix=pts.some(p=>p.seg.length>1);
- return `<div class="graf"><h2>Nota por temporada</h2><div class="wrap">${s}</svg></div>${mix?`<p class="sub">Barras de varios colores: ese año corrió en más de una categoría o clase; cada color ocupa la parte de sus carreras. La nota es la media por carreras de las temporadas con nota; pasa el ratón por la barra para ver el detalle.</p>`:""}</div>`;
+ return `<div class="graf"><h2>Nota por temporada</h2><div class="wrap">${s}</svg></div>${pts.some(p=>p.inc)?`<p class="sub">Barra a media altura y rayada: temporada sin nota porque no llegó al mínimo de carreras (25 % en el WEC, 35 % en F1, F2 y GP2).</p>`:""}${mix?`<p class="sub">Barras de varios colores: ese año corrió en más de una categoría o clase; cada color ocupa la parte de sus carreras. La nota es la media por carreras de las temporadas con nota; pasa el ratón por la barra para ver el detalle.</p>`:""}</div>`;
 }
 const ord=n=>n==null?"–":n+".º";
 const opt=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(l)}</option>`).join("");
