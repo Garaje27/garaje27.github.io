@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://garaje27.github.io/sitemap.xml
