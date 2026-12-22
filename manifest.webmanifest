@@ -1,7 +1,7 @@
 {
   "name": "Garaje 27 · F1 y WEC",
   "short_name": "Garaje 27",
-  "description": "Resultados, estadísticas, récords y notas de pilotos de Fórmula 1 y WEC.",
+  "description": "Resultados, estadísticas, récords y notas de pilotos de Fórmula 1, WEC, F2 y GP2.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
