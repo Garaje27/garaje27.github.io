@@ -1,6 +1,6 @@
 # Garaje 27
 
-Resultados, estadísticas, récords y notas de pilotos de Fórmula 1 (desde 2000), WEC (desde 2012), F2 (2017–2026) y GP2 (2005–2016).
+Resultados, estadísticas, récords y notas de pilotos de Fórmula 1 (desde 1950), WEC (desde 2012), F2 (2017–2026) y GP2 (2005–2016).
 
 Web: https://garaje27.github.io
 
