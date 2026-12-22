@@ -34,7 +34,8 @@ nav{display:flex;gap:0;max-width:1280px;margin:12px auto 0;padding:0 16px;border
 nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px;font:700 18px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--mute);cursor:pointer}
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
 main{max-width:1280px;margin:auto;padding:14px 16px 40px}
-body.ancho main{max-width:none;padding:14px 20px 40px}
+body.ancho main{max-width:1640px;padding:14px 20px 40px}
+body.ancho .tw{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
 .filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .filtros .ancho{grid-column:1/-1}
 select,input{width:100%;padding:11px 10px;font:500 15px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:6px}
@@ -293,6 +294,10 @@ nav{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}nav::-webkit-scrollbar
 .hoy{margin:0 auto 26px;max-width:760px;width:100%;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.hoy h2{margin:0 0 8px;font:600 13px Barlow,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
 .hoy ul{list-style:none;margin:0;padding:0}.hoy li{padding:7px 0;border-top:1px solid var(--line)}.hoy li:first-child{border:0}
 .hlinks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.hpdd{align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0 22px;padding:16px 34px;background:var(--surf);border:1px solid color-mix(in srgb,var(--acc) 60%,var(--line));border-radius:14px;color:var(--ink);cursor:pointer;min-width:min(320px,90%)}
+.hpdd span{font:600 13px Barlow,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--acc)}
+.hpdd b{font:700 28px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.5px}
+.hpdd:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .tra{width:100%;min-width:640px;height:auto;display:block}.tra .tl{opacity:.55;cursor:pointer}.tra .tl:hover{opacity:.95}.tra .tn{fill:var(--ink);font:13px Barlow,sans-serif}.tra [data-teq]{cursor:pointer}.tra [data-teq]:hover{fill:var(--acc)}
 
 /* Trayectoria del piloto en filas (estilo ficha de futbolista) */
@@ -1312,7 +1317,7 @@ function vistaPortada(f){   // Piloto del día, cumpleaños y tal día como hoy:
 function vistaIni(){
  const anios=g=>{const ts=D.T.filter(t=>t.g==g);const fin=n=>{const m=n.match(/^(\d{4})-(\d{2})$/);return m&&g=="FE"?m[1].slice(0,2)+m[2]:n.slice(0,4)};return `${ts[0].n.slice(0,4)}–${fin(ts[ts.length-1].n)} · ${ts.length} temporadas`};
  $("#v").innerHTML=`<div class="home"><div class="hmarca"><img src="${document.querySelector('.marca img').src}" alt="" width="72" height="72"><div><b>Garaje 27</b><span>Resistencia, Fórmula 1, IndyCar, Fórmula E y F2/GP2 · resultados, récords y notas</span></div></div><div class="hs"><input id="hq" type="search" autocomplete="off" placeholder="Busca piloto, equipo, categoría o año" aria-label="Buscar piloto, categoría o año"><div id="hr" class="hres" role="listbox"></div></div>
- <div class="esc"><button class="ar" id="ap" aria-label="Categoría anterior">‹</button><div class="trk" id="trk">${D.G.map(g=>{const c=cinfo(g);return `<button class="cat" data-g="${esc(g)}" style="--c:${c.c}" aria-label="${esc(c.nom)}"><span class="lg">${c.lg}</span><span class="cn">${esc(c.nom)}</span><span class="cy">${anios(g)}</span></button>`}).join("")}</div><button class="ar" id="an" aria-label="Categoría siguiente">›</button></div><div class="hlinks"><button class="hrk" data-go="pdd">Piloto del día ›</button><button class="hrk" data-go="cum">Hoy cumplen años ›</button><button class="hrk" data-go="tal">Tal día como hoy ›</button></div></div>`;
+ <div class="esc"><button class="ar" id="ap" aria-label="Categoría anterior">‹</button><div class="trk" id="trk">${[0,1,2].map(k=>D.G.map(g=>{const c=cinfo(g);return `<button class="cat" data-g="${esc(g)}" style="--c:${c.c}" aria-label="${esc(c.nom)}"${k!=1?' aria-hidden="true" tabindex="-1"':""}><span class="lg">${c.lg}</span><span class="cn">${esc(c.nom)}</span><span class="cy">${anios(g)}</span></button>`}).join("")).join("")}</div><button class="ar" id="an" aria-label="Categoría siguiente">›</button></div><button class="hpdd" data-go="pdd"><span>Piloto del día</span><b>¿Quién es hoy? ›</b></button><div class="hlinks"><button class="hrk" data-go="cum">Hoy cumplen años ›</button><button class="hrk" data-go="tal">Tal día como hoy ›</button></div></div>`;
  const q=$("#hq"),hr=$("#hr");let res=[],sel=0;
  const pinta=()=>{res=buscar(q.value);sel=0;
   if(!q.value.trim()){hr.innerHTML="";return}
@@ -1323,10 +1328,15 @@ function vistaIni(){
   else if(e.key=="Enter"){e.preventDefault();abrir(res[sel])}};
  hr.onclick=e=>{const b=e.target.closest("button[data-k]");if(b)abrir(res[+b.dataset.k])};
  const trk=$("#trk"),ap=$("#ap"),an=$("#an");
- const flechas=()=>{const m=trk.scrollWidth-trk.clientWidth;trk.classList.toggle("pocas",m<=2);ap.disabled=trk.scrollLeft<=2;an.disabled=trk.scrollLeft>=m-2};
+ // Carrusel en rueda: las categorías van tres veces seguidas y, al acercarse a un extremo, se salta (sin animación) a la copia del medio
+ const setW=()=>trk.scrollWidth/3;
+ const salta=x=>{trk.style.scrollBehavior="auto";trk.style.scrollSnapType="none";trk.scrollLeft=x;trk.offsetHeight;trk.style.scrollSnapType="";trk.style.scrollBehavior=""};
+ const centra=()=>{const w=setW();if(!w)return;if(trk.scrollLeft<w*0.5)salta(trk.scrollLeft+w);else if(trk.scrollLeft>w*1.5)salta(trk.scrollLeft-w)};
  const paso=()=>{const c=trk.querySelector(".cat");return c?c.offsetWidth+22:300};
- ap.onclick=()=>trk.scrollBy({left:-paso()});an.onclick=()=>trk.scrollBy({left:paso()});
- trk.onscroll=flechas;window.onresize=flechas;setTimeout(flechas,0);
+ ap.onclick=()=>{centra();trk.scrollBy({left:-paso()})};an.onclick=()=>{centra();trk.scrollBy({left:paso()})};
+ let tmo;trk.onscroll=()=>{clearTimeout(tmo);tmo=setTimeout(centra,140)};
+ const inicio=()=>{const f1=trk.querySelectorAll(".cat")[D.G.length+Math.max(0,D.G.indexOf("F1"))];if(f1)salta(f1.offsetLeft-(trk.clientWidth-f1.offsetWidth)/2)};
+ window.onresize=inicio;setTimeout(inicio,0);
  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ir(b.dataset.go));
  trk.onclick=e=>{const b=e.target.closest(".cat");if(b)abrir({t:"cat",g:b.dataset.g})};
  if(matchMedia("(hover:hover)").matches)q.focus();
