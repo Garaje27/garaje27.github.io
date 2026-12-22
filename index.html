@@ -942,7 +942,7 @@ function ficha(){
  const cuerpo={res:()=>fResumen(i,ks),tem:()=>fTemporadas(i),cir:()=>fCircuitos(i),com:()=>fCompaneros(i),rec:()=>fRecords(i)}[tab]();
  $("#v").innerHTML=`<button class="volver" id="b">‹ Volver</button><div class="fic-h">${carta(i,ks,mine,pts)}<div class="bajo">${valTxt(i).replace('class="val"','class="val" style="margin:0"')}</div></div>
  <div class="ftabs" role="tablist">${FTABS.map(([k,l])=>`<button role="tab" data-ftab="${k}" aria-selected="${k==tab}">${l}</button>`).join("")}</div><div class="fbody">${cuerpo}</div>`;
- $("#b").onclick=()=>{st.pi=null;if(st.from=="rank"||st.from=="ini")ir(st.from);else vistaPil()};
+ $("#b").onclick=()=>volver(()=>{st.pi=null;if(st.from=="rank"||st.from=="ini")ir(st.from);else vistaPil()});
  document.querySelectorAll("[data-ftab]").forEach(b=>b.onclick=()=>{st.ftab=b.dataset.ftab;ficha();pintaFlags()});
  if(tab=="com")redOn(i);
 }
@@ -1168,7 +1168,7 @@ function fichaEq(){
  <h2 class="eqt">Resultados completos</h2>${tablas}${leyenda()}
  <h2 class="eqt">Pilotos (${pils.length})</h2><div class="tw"><table class="wt full"><thead><tr><th>Piloto</th><th>Años</th><th>Carr.</th><th>Vic.</th><th>Pod.</th></tr></thead><tbody>${pils.map(p=>`<tr><td class="nw">${plf(p)}</td><td class="c">${rangos(pst[p].ys)}</td><td class="n">${pst[p].n}</td><td class="n${pst[p].w?" b":""}">${pst[p].w}</td><td class="n">${pst[p].p}</td></tr>`).join("")}</tbody></table></div>${cruce}
  <p class="sub">Los nombres con patrocinador se agrupan en el mismo equipo. En F1, los puntos de constructores se calculan con el baremo de cada año.</p>`;
- $("#b").onclick=()=>ir(st.efrom&&st.efrom!="eq"?st.efrom:"equ");
+ $("#b").onclick=()=>volver(()=>ir(st.efrom&&st.efrom!="eq"?st.efrom:"equ"));
  document.querySelectorAll("[data-eqv]").forEach(b=>b.onclick=()=>{st.eqv={e,g:b.dataset.eqv};fichaEq()});
 }
 
@@ -1185,7 +1185,7 @@ function fichaCir(){
  $("#v").innerHTML=`<button class="volver" id="b">‹ Volver</button><div class="cirh"><h2>${esc(c)}</h2><p class="sub">${[...new Set(rs.map(RCAT))].map(g=>CATN(g)).join(" y ")} · ${rs.length} ${rs.length==1?"carrera":"carreras"} entre ${FECHA[rs[0]].slice(0,4)} y ${FECHA[rs[rs.length-1]].slice(0,4)}</p></div>${trazadoHTML(c,rs)}
  <div class="g3">${mini("Pilotos con más victorias","Piloto",rp,p=>plf(+p))}${mini("Equipos","Equipo",re,e=>`<a href="#" class="pl" data-eq="${e}">${esc(D.EQ[e][0])}</a>`)}${mini("Marcas","Marca",rm,m=>esc(tc(m)))}</div>
  <p class="sub" style="margin-top:8px">Victorias en cualquier clase.</p><h2 class="eqt">Libreas ganadoras (clase reina)</h2><div class="lvl">${lv}</div><h2 class="eqt">Ganadores por año</h2>${ed}${(D.TR||{})[c]?`<p class="sub" style="margin-top:14px">${/Sarthe|Sebring/.test(c)?`Trazado redibujado a partir de un mapa de Wikimedia Commons.`:`Trazados: <a href="https://github.com/julesr0y/f1-circuits-svg" target="_blank" rel="noopener">f1-circuits-svg</a> (CC BY 4.0), sin modificar salvo el color.`}</p>`:""}`;
- $("#b").onclick=()=>{st.ci=null;ir(st.cfrom&&st.cfrom!="circ"?st.cfrom:"cir")};
+ $("#b").onclick=()=>volver(()=>{st.ci=null;ir(st.cfrom&&st.cfrom!="circ"?st.cfrom:"cir")});
 }
 
 /* ---------- Portada: piloto del día y cumpleaños ---------- */
@@ -1274,13 +1274,31 @@ function vistaIni(){
  trk.onclick=e=>{const b=e.target.closest(".cat");if(b)abrir({t:"cat",g:b.dataset.g})};
  if(matchMedia("(hover:hover)").matches)q.focus();
 }
-function ir(v){
+/* Historial: «Volver» (y el botón atrás del navegador o del móvil) devuelve a la vista anterior tal cual estaba:
+   misma posición de la página, mismos desplegables abiertos y tablas desplazadas igual. */
+const PILA=[];
+function foto(){const v=$("#v");return {st:JSON.parse(JSON.stringify(st)),y:window.scrollY,
+ det:[...v.querySelectorAll("details")].map(d=>d.open),sx:[...v.querySelectorAll(".tw,.wrap,.trk")].map(e=>e.scrollLeft),
+ sel:[...v.querySelectorAll("[aria-selected]")].map(b=>b.getAttribute("aria-selected"))}}
+function ir(v,volviendo){
+ if(!volviendo&&st.v){PILA.push(foto());if(PILA.length>60)PILA.shift();try{history.pushState({g27:PILA.length},"")}catch(e){}}
  st.v=v;document.body.classList.toggle("home",v=="ini");
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v==(v=="eq"?"equ":v)));
  ({ini:vistaIni,tem:vistaTem,res:vistaRes,pil:vistaPil,rank:vistaRank,equ:vistaEqu,eq:fichaEq,cir:vistaCir,rec:vistaRec})[v]();
  pintaFlags();
- window.scrollTo(0,0);
+ if(!volviendo)window.scrollTo(0,0);
 }
+function atras(){
+ const f=PILA.pop();if(!f){ir("ini",true);return}
+ Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,f.st);
+ ir(st.v,true);
+ const v=$("#v");
+ v.querySelectorAll("details").forEach((d,k)=>{if(f.det[k]!=null&&d.open!=f.det[k])d.open=f.det[k]});
+ const pon=()=>{v.querySelectorAll(".tw,.wrap,.trk").forEach((e,k)=>{if(f.sx[k])e.scrollLeft=f.sx[k]});window.scrollTo(0,f.y)};
+ pon();requestAnimationFrame(pon);setTimeout(pon,60);setTimeout(pon,250);
+}
+const volver=fallback=>{if(PILA.length)history.back();else fallback()};
+window.addEventListener("popstate",()=>{if(PILA.length)atras()});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v=="pil"){st.pi=null;st.from=""}ir(b.dataset.v)});
 $("#v").addEventListener("click",e=>{const ci=e.target.closest("[data-ci]");if(ci&&ci.dataset.ci){e.preventDefault();e.stopPropagation();st.ci=ci.dataset.ci;st.cfrom=st.v;ir("cir");return}const q=e.target.closest("[data-eq]");if(q){e.preventDefault();e.stopPropagation();st.eq=+q.dataset.eq;st.efrom=st.v;ir("eq");return}const a=e.target.closest("[data-pi]");if(a){e.preventDefault();st.from=st.v=="rank"?"rank":(st.v=="pil"?st.from:"");st.pi=+a.dataset.pi;ir("pil")}});
 new MutationObserver(()=>pintaFlags()).observe($("#v"),{childList:true,subtree:true});
