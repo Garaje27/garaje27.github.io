@@ -1069,7 +1069,9 @@ async function hacerTarjeta(i,btn){
  const t0=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Creando…"}
  try{const cv=await tarjetaCanvas(i,"v");const blob=await new Promise(ok=>cv.toBlob(ok,"image/png"));const nom="garaje27-"+PSL[i]+".png";
   const f=typeof File!="undefined"?new File([blob],nom,{type:"image/png"}):null;
-  if(f&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:D.P[i]+" · Garaje 27"})}catch(e){}}
+  const dl=window.claude&&window.claude.use?await window.claude.use("downloads").catch(()=>null):null;   // dentro de claude.ai las descargas van por su sistema
+  if(dl){try{await dl.save({filename:nom,data:blob})}catch(e){}}
+  else if(f&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:D.P[i]+" · Garaje 27"})}catch(e){}}
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
  }finally{if(btn){btn.disabled=false;btn.textContent=t0}}
 }
@@ -1645,7 +1647,7 @@ function initR(){
 }
 window.onD2=initR;
 if(window.D2)initR();
-else{const s=document.createElement("script");s.src="d2.0023eb47ef.js";s.async=true;s.onerror=()=>{$("#v").innerHTML='<p class="vacio">No se han podido cargar los datos. Recarga la página.</p>'};document.head.appendChild(s)}
+else{const s=document.createElement("script");s.src="d2.ef7bb4a4e2.js";s.async=true;s.onerror=()=>{$("#v").innerHTML='<p class="vacio">No se han podido cargar los datos. Recarga la página.</p>'};document.head.appendChild(s)}
 ruta(true);
 </script>
 </body>
