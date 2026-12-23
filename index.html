@@ -457,6 +457,95 @@ td.pop{cursor:pointer}td.pop:hover{outline:2px solid var(--acc);outline-offset:-
 #popc .pv{display:block;padding:7px 10px;text-align:right;font-weight:600}
 a[data-ci]{pointer-events:none;color:inherit!important;text-decoration:none!important;cursor:default}
 .slgc{text-align:left}.slgw{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.slg{height:20px;width:52px;object-fit:contain;object-position:center;flex:none}.slg.t{display:inline-block;font-size:9px;line-height:20px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Móvil (menos de 700 px): se ve como una app. El ordenador no cambia. ===== */
+.lupa,.busq{display:none}
+@media (max-width:700px){
+ body{overflow-x:clip}
+ /* barra de arriba: logo y lupa */
+ header{position:sticky;top:0;z-index:40;background:rgba(6,10,18,.96);border-bottom:1px solid var(--line);padding:8px 14px!important;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ header::after,header>p,header .eye{display:none!important}
+ header .marca{gap:10px}header .marca img{width:34px;height:34px;border-radius:8px}header h1{font-size:23px!important;margin:0!important}
+ .lupa{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);padding:0;cursor:pointer}
+ .lupa svg{width:19px;height:19px}
+ /* menú abajo */
+ nav,body.home nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))!important;gap:0!important;background:rgba(9,14,25,.97);border:0;border-top:1px solid var(--line);overflow:visible}
+ nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0!important;padding:6px 0 3px!important;font:600 10.5px Barlow,system-ui,sans-serif!important;text-shadow:none!important;min-width:0;overflow:hidden}
+ nav button::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+ nav button[data-v="ini"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8v10h-6v-6H9v6H3z'/%3E%3C/svg%3E")}
+ nav button[data-v="tem"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v16H4zM4 10h16M8 2v5M16 2v5'/%3E%3C/svg%3E")}
+ nav button[data-v="res"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 22V3M5 4c5-3 9 3 14 0v10c-5 3-9-3-14 0'/%3E%3C/svg%3E")}
+ nav button[data-v="pil"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 17v-4a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 11h-9l-1 4h10'/%3E%3C/svg%3E")}
+ nav button[data-v="equ"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.500 3.500 0 0 1 0 7M18 14.500c2.500.600 4 2.500 4 5.500'/%3E%3C/svg%3E")}
+ nav button[data-v="rec"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8M9 21l1-3h4l1 3'/%3E%3C/svg%3E")}
+ main,body.ancho main{padding:10px 10px calc(84px + env(safe-area-inset-bottom,0px))!important}
+ body.home main{padding-top:14px!important}
+ /* buscador a pantalla completa */
+ .busq.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:60;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0}
+ .busq-b{display:flex;gap:8px;align-items:center}.busq-b input{flex:1;min-width:0;font-size:16px;padding:12px 14px;border-radius:999px}
+ .busq-b button{background:none;border:0;color:var(--acc);font:600 15px Barlow,system-ui,sans-serif;padding:8px 4px}
+ .busq .hres{position:static!important;flex:1;overflow-y:auto;margin-top:10px;max-height:none!important;box-shadow:none!important;border:0!important;background:none!important;padding-bottom:30px}
+ .busq .hres>button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:12px 4px;font:600 15px Barlow,system-ui,sans-serif}
+ .busq .hres>button>span:not(.fl):not(.bn){flex:1;min-width:0}.busq .hres .tp{flex:none!important;max-width:38%;font-size:10px;color:var(--mute);text-transform:uppercase;text-align:right}
+ /* ficha de piloto: tarjeta grande */
+ .fic-h{display:flex;flex-direction:column;align-items:stretch}
+ .fic-h .volver,.volver{margin:0 0 6px}
+ .fic-h .tv-w{margin:0 0 8px;width:100%}
+ .fic-h .tv,.fic-h .tv:has(.tv-band){display:grid;grid-template-columns:minmax(0,1fr)!important;height:auto!important;clip-path:none;border-radius:16px 16px 0 0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--lf) 55%,var(--surf2)),var(--surf2) 72%);border-top:5px solid var(--lf);text-align:center}
+ .fic-h .tv-num{background:none!important;height:auto!important;padding:18px 0 4px!important;font-size:30px}
+ .fic-h .tv-num .tvfl{width:96px!important;height:64px!important;display:flex;align-items:center;justify-content:center;font-size:60px}
+ .fic-h .tv-num .tvfl svg{width:100%!important;height:100%!important;border-radius:6px}
+ .fic-h .tv-nm{border:0!important;padding:2px 12px 0!important;align-items:center}
+ .fic-h .tv-nm span{font-size:17px;letter-spacing:3px;text-transform:uppercase}
+ .fic-h .tv-nm b{font-size:clamp(34px,12vw,52px);white-space:normal;line-height:1;max-width:100%}
+ .fic-h .tv-nm i{white-space:normal;margin-top:6px}
+ .fic-h .tv-nt{justify-self:center;width:150px;margin:14px 0 16px;padding:8px 0 10px;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+ .fic-h .tv-nt b{font-size:60px}.fic-h .tv-nt small{font-size:11px}
+ .fic-h .tv-st{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:0!important;border-radius:0 0 16px 16px;overflow:hidden}
+ .fic-h .tv-st div{border-bottom:1px solid var(--line);padding:10px 0}.fic-h .tv-st b{font-size:24px}
+ .fic-h .palm{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:10px 6px 8px;margin:0 0 8px;text-align:center}
+ .fic-h .palm h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}.fic-h .palm-r{justify-content:center;gap:8px 12px}
+ .fic-h .bajo{text-align:center!important;font-size:13px}
+ .fic-h .comp{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 0}.cbtn{padding:11px 6px;font-size:13px}
+ .ftabs{position:sticky;top:57px;z-index:30;background:var(--bg);margin:12px -10px;padding:0 6px;gap:0}
+ .ftabs button{flex:1 1 auto;padding:12px 4px;font-size:14px}
+ .fic-top{display:block}.fic-l,.fic-r{min-width:0}
+ .sumt{font-size:12px}.wt.sumt td,.wt.sumt th{padding:5px 4px}.sumt th.l{white-space:normal}.sumt small{display:block;color:var(--mute);font-weight:400}
+ /* temporadas del piloto en tarjetas */
+ .mts{display:flex;flex-direction:column;gap:8px}
+ .mt-c{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+ .mt-c>summary{list-style:none;display:grid;grid-template-columns:58px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:10px 12px 10px 8px;cursor:pointer}
+ .mt-c>summary::-webkit-details-marker{display:none}
+ .mt-pos{text-align:center}.mt-pos b{display:block;font:700 26px/1 "Barlow Condensed","Arial Narrow",sans-serif}.mt-pos small{font-size:9px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+ .mt-pos.p1 b{color:#f4c34f}.mt-pos.p2 b{color:#d9e0e8}.mt-pos.p3 b{color:#d0935f}
+ .mt-mid{min-width:0}.mt-t{display:flex;align-items:center;gap:8px;font:700 17px "Barlow Condensed","Arial Narrow",sans-serif}.mt-t .slg{width:44px;height:18px}
+ .mt-t em{font:600 11px Barlow,sans-serif;font-style:normal;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mt-e{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.mt-e .chip{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mt-n{text-align:center}.mt-n b{display:block;font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif}.mt-n small{font-size:10px;color:var(--mute);white-space:nowrap}
+ .mt-d{border-top:1px solid var(--line);padding:10px}
+ .mt-g+.mt-g{margin-top:12px}.mt-h{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+ .mt-d table.wt{display:block;width:100%;border:0}.mt-d tbody{display:block}.mt-d tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}
+ .mt-d td.w{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;width:auto;border-radius:6px;padding:2px!important}
+ .mt-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--mute)}.mt-pie a{color:var(--acc)!important;font-weight:600}
+ /* tablas de temporada: nombre fijo y compactas */
+ .wt .sk1{min-width:28px!important;width:28px!important;padding:3px 2px!important}
+ .wt .sk2{left:28px!important;max-width:118px!important;min-width:104px}
+ .wt .sk2+td,.wt .sk2+th{display:none}
+ .wt .sk2 .pn a{font-size:12.5px}.wt .sk2 .pe .chip{font-size:10px;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:top}
+ .wt th.rc,.wt td.w{min-width:32px}
+ select{font-size:15px}
+}
+@media (max-width:700px){
+ html,body{overflow-x:hidden}
+ .rk{min-width:0;max-width:100%}
+ .seg{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:14px}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;padding:8px 14px}
+ .esc{margin:0 -10px!important;width:calc(100% + 20px)!important}
+ .mt-c>summary::after{content:none!important}
+}
+@media (max-width:700px){
+ #popc{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none}
+ #popc .pb{max-height:50vh}
+}
 </style>
 </head>
 <body>
@@ -1129,7 +1218,7 @@ function matriz(t,ks){
    return {k,eqtxt,cars,cel,key:wec?k[2]+"|"+k[5]+"|"+k[6]+"|"+cel:Math.random()}});
   const out=[];for(let j=0;j<filas.length;j++){const a=filas[j];let n=1;while(j+n<filas.length&&filas[j+n].key===a.key)n++;
    const k=a.k,ps=filas.slice(j,j+n);
-   out.push(`<tr><td class="sk1 c${k[2]===1?" b":""}">${k[2]??"–"}</td><td class="sk2">${ps.map(z=>`<span class="pn">${plf(z.k[3])}</span>`).join("")}<span class="pe">${a.eqtxt}</span></td><td class="nw">${a.cars}</td>${a.cel}<td class="n b">${k[6]??"–"}</td></tr>`);j+=n-1}
+   out.push(`<tr><td class="sk1 c${k[2]===1?" b":""}">${k[2]??"–"}</td><td class="sk2">${ps.map(z=>`<span class="pn">${MOVIL()?plm(z.k[3]):plf(z.k[3])}</span>`).join("")}<span class="pe">${a.eqtxt}</span></td><td class="nw">${a.cars}</td>${a.cel}<td class="n b">${k[6]??"–"}</td></tr>`);j+=n-1}
   return (!MONO(c)?head(c):"")+`<div class="tw"><table class="wt"><thead><tr><th class="sk1">Pos</th><th class="sk2">${wec?"Pilotos y equipo":"Piloto y equipo"}</th><th>Coche</th>${cab}<th>Pts</th></tr></thead><tbody>`+out.join("")+`</tbody></table></div>`;
  }).join("")+leyenda();
 }
@@ -1193,20 +1282,20 @@ function ficha(){
  const pts=ks.reduce((s,k)=>s+(k[6]||0),0);
  const tab=st.ftab||"res";
  const cuerpo={res:()=>fResumen(i,ks),tem:()=>fTemporadas(i),cir:()=>fCircuitos(i),com:()=>fCompaneros(i),rec:()=>fRecords(i)}[tab]();
- $("#v").innerHTML=`<button class="volver" id="b">‹ Volver</button><div class="fic-h">${carta(i,ks,mine,pts)}<div class="bajo">${valTxt(i).replace('class="val"','class="val" style="margin:0"')}</div>${botonesComp(i)}</div>
+ $("#v").innerHTML=`<button class="volver" id="b">‹ Volver</button><div class="fic-h">${carta(i,ks,mine,pts)}${MOVIL()?palmares(i):""}<div class="bajo">${valTxt(i).replace('class="val"','class="val" style="margin:0"')}</div>${botonesComp(i)}</div>
  <div class="ftabs" role="tablist">${FTABS.map(([k,l])=>`<button role="tab" data-ftab="${k}" aria-selected="${k==tab}">${l}</button>`).join("")}</div><div class="fbody">${cuerpo}</div>`;
  $("#b").onclick=()=>volver(()=>{st.pi=null;if(st.from=="rank"||st.from=="ini")ir(st.from);else vistaPil()});
  document.querySelectorAll("[data-ftab]").forEach(b=>b.onclick=()=>{st.ftab=b.dataset.ftab;ficha();pintaFlags()});
 
 }
 function fResumen(i,ks){
- return `<div class="fic-top"><div class="fic-l">${palmares(i)}${forma(i)}${resumenNum(i)}<p class="sub" style="margin-top:8px"><a class="pl" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(D.P[i]+" piloto")}">Buscar fotos en Google</a></p></div><div class="fic-r">${grafica(i,ks)}</div></div>${D.RP[i]?`<div class="res" style="margin-top:16px"><h2>Resumen</h2><p>${esc(D.RP[i])}</p></div>`:""}`;
+ return `<div class="fic-top"><div class="fic-l">${MOVIL()?"":palmares(i)}${forma(i)}${resumenNum(i)}<p class="sub" style="margin-top:8px"><a class="pl" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(D.P[i]+" piloto")}">Buscar fotos en Google</a></p></div><div class="fic-r">${grafica(i,ks)}</div></div>${D.RP[i]?`<div class="res" style="margin-top:16px"><h2>Resumen</h2><p>${esc(D.RP[i])}</p></div>`:""}`;
 }
 function resumenNum(i){
  const rs=prx(i);const gs=D.PG[i];
  const fila=g=>{const r=rs.filter(x=>RCAT(x[0])==g);const ks=D.K.filter(k=>k[3]==i&&TG(k[0])==g);const ts=[...new Set(r.map(x=>RACE[x[0]].t))];
-  return `<tr><th class="l">${esc(catTxt(g))}</th><td class="c nw">${anioT(ts[0])}–${anioT(ts[ts.length-1])}</td><td class="n">${ts.length}</td><td class="n">${r.length}</td><td class="n">${r.filter(winR).length}</td><td class="n">${r.filter(podR).length}</td><td class="n">${ks.filter(k=>k[2]===1).length}</td><td class="n">${+ks.reduce((s,k)=>s+(k[6]||0),0).toFixed(1)}</td></tr>`};
- return `<table class="wt full sumt"><thead><tr><th></th><th>Años</th><th>Temp.</th><th>Carr.</th><th>Vic.</th><th>Pod.</th><th>Tít.</th><th>Pts</th></tr></thead><tbody>${gs.map(fila).join("")}</tbody></table>`;
+  const an=`${anioT(ts[0])}–${anioT(ts[ts.length-1])}`;return `<tr><th class="l">${esc(catTxt(g))}${MOVIL()?`<small>${an}</small>`:""}</th>${MOVIL()?"":`<td class="c nw">${an}</td>`}<td class="n">${ts.length}</td><td class="n">${r.length}</td><td class="n">${r.filter(winR).length}</td><td class="n">${r.filter(podR).length}</td><td class="n">${ks.filter(k=>k[2]===1).length}</td><td class="n">${+ks.reduce((s,k)=>s+(k[6]||0),0).toFixed(1)}</td></tr>`};
+ return `<table class="wt full sumt"><thead><tr><th></th>${MOVIL()?"":"<th>Años</th>"}<th>Temp.</th><th>Carr.</th><th>Vic.</th><th>Pod.</th><th>Tít.</th><th>Pts</th></tr></thead><tbody>${gs.map(fila).join("")}</tbody></table>`;
 }
 const logoTemp=t=>{const g=t.g,y=t.y;const k=g=="F2"||g=="GP2"?(y>=2017?"F2":"GP2"):g=="F3"||g=="GP3"?(y>=2019?"F3":"GP3"):g=="WSR"?(y<=2004?"WSN":"FR35"):g=="NXT"?(y>=2023?"NXT":"LIGHTS"):g;
  const n=k=="GP2"?"GP2":k=="GP3"?"GP3":k=="WSN"?"World Series by Nissan":k=="FR35"?(y<=2015?"Fórmula Renault 3.5":"Fórmula V8 3.5"):k=="LIGHTS"?"Indy Lights":k=="NXT"?"Indy NXT":catTxt(g);
@@ -1218,6 +1307,7 @@ function fTemporadas(i){
  const ts=[...new Set(rs.map(x=>RACE[x[0]].t))].sort((a,b)=>ini(a)<ini(b)?-1:ini(a)>ini(b)?1:ti(a)-ti(b));
  const hayW=ts.some(tid=>!MONO(TG(tid))),hayM=ts.some(tid=>MONO(TG(tid)));
  const N=Math.max(...ts.map(tid=>D.T.find(t=>t.id==tid).c.length));
+ if(MOVIL())return temporadasMovil(i,ts,rs)+leyenda();
  const body=ts.map(tid=>{const t=D.T.find(x=>x.id==tid);const wec=!MONO(t.g);const rt=rs.filter(x=>RACE[x[0]].t==tid);
   const grp={};rt.forEach(x=>{const key=wec?x[1]+"|"+x[2]:x[10];(grp[key]=grp[key]||[]).push(x)});
   const gs=Object.values(grp).sort((a,b)=>D.CL.indexOf(a[0][1])-D.CL.indexOf(b[0][1])||RACE[a[0][0]].ord-RACE[b[0][0]].ord);
@@ -1507,6 +1597,54 @@ document.addEventListener("click",e=>{
 },true);
 document.addEventListener("keydown",e=>{if(e.key=="Escape")cierraPop();else if(e.key=="Enter"&&document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.pop)abrePop(document.activeElement)});
 
+
+/* ===== Móvil: buscador a pantalla completa y temporadas del piloto en tarjetas ===== */
+const MQM=matchMedia("(max-width:700px)");
+function MOVIL(){return MQM.matches}
+MQM.addEventListener&&MQM.addEventListener("change",()=>{if(st.v&&LISTO)ir(st.v,true)});
+const plm=i=>{const p=D.P[i].split(" ");return `<a href="#" class="pl" data-pi="${i}" title="${esc(D.P[i])}">${flag(i)}${esc(p.length>1?p[0][0]+". "+p.slice(1).join(" "):D.P[i])}</a>`};
+
+let BUS_PEND=null,BUS_HIST=false;
+const BUS=()=>$("#busq");
+function busAbre(){
+ const b=BUS();if(b.classList.contains("on"))return;b.classList.add("on");document.body.style.overflow="hidden";
+ try{history.pushState({g27bus:1},"");BUS_HIST=true}catch(e){BUS_HIST=false}
+ const q=$("#bq");q.value="";$("#br").innerHTML='<p class="vacio">Piloto, equipo, categoría o año.</p>';q.focus();
+}
+function busOculta(){const b=BUS();b.classList.remove("on");document.body.style.overflow="";BUS_HIST=false;const f=BUS_PEND;BUS_PEND=null;if(f)f()}
+function busCierra(fn){BUS_PEND=fn||null;if(BUS_HIST)history.back();else busOculta()}
+(()=>{
+ const lupa=document.createElement("button");lupa.className="lupa";lupa.setAttribute("aria-label","Buscar");
+ lupa.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>';
+ document.querySelector("header").appendChild(lupa);lupa.onclick=busAbre;
+ const b=document.createElement("div");b.id="busq";b.className="busq";
+ b.innerHTML='<div class="busq-b"><input id="bq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar…" aria-label="Buscar"><button type="button" id="bx">Cerrar</button></div><div id="br" class="hres"></div>';
+ document.body.appendChild(b);
+ let res=[];const q=b.querySelector("#bq"),br=b.querySelector("#br");
+ q.oninput=()=>{res=buscar(q.value,null,20);br.innerHTML=!q.value.trim()?"":res.length?res.map((x,k)=>resHTML(x,k,-1)).join(""):`<p class="vacio">Nada coincide con “${esc(q.value)}”.</p>`;pintaFlags()};
+ q.onkeydown=e=>{if(e.key=="Enter"&&res[0]){e.preventDefault();busCierra(()=>abrir(res[0]))}};
+ br.onclick=e=>{const bt=e.target.closest("button[data-k]");if(bt){const x=res[+bt.dataset.k];busCierra(()=>abrir(x))}};
+ b.querySelector("#bx").onclick=()=>busCierra();
+})();
+
+function temporadasMovil(i,ts,rs){
+ const bz=VAL(i)&&VAL(i)[1];
+ const cards=ts.map(tid=>{const t=D.T.find(x=>x.id==tid),wec=!MONO(t.g),rt=rs.filter(x=>RACE[x[0]].t==tid);
+  const grp={};rt.forEach(x=>{const key=wec?x[1]+"|"+x[2]:x[10];(grp[key]=grp[key]||[]).push(x)});
+  const gs=Object.values(grp).sort((a,b)=>D.CL.indexOf(a[0][1])-D.CL.indexOf(b[0][1])||RACE[a[0][0]].ord-RACE[b[0][0]].ord);
+  const cls=[...new Set(gs.map(g=>g[0][1]))];
+  const info=cls.map(c=>{const x=gs.find(g=>g[0][1]==c)[0],k=D.K.find(k=>k[0]==tid&&k[3]==i&&k[1]==c);
+   const pos=t.g=="LM24"?(x[5]!=null?x[5]:null):k&&k[2]!=null?k[2]:null;
+   return {c,pos,txt:pos!=null?ord(pos):t.g=="LM24"?posTxt(x):"–",pts:k&&k[6]!=null?k[6]:null}});
+  const m=info[0],nt=D.NT[i+"_"+tid],nh=D.NH[i+"_"+tid];
+  const equipos=[...new Map(gs.map(g=>[g[0][3],g[0]])).values()].map(x=>(wec?chip(x[2],x[8],"n")+" ":"")+chip(x[3],x[8],"m")).join(" ");
+  const det=gs.map(g=>{const x=g[0],coche=x[7]?chip(wec?x[7]:tcc(x[7]),x[9],"m"):"";
+   return `<div class="mt-g"><div class="mt-h">${wec?chip(x[2],x[8],"n"):""}${eqc(x[3],x[8],x[10],"m")}${coche}${wec?`<span class="chip m" style="background:${cc(x[1])};color:${(D.CC[x[1]]||[])[1]||"#fff"}">${esc(x[1])}</span>`:""}</div><table class="wt"><tbody><tr>${t.c.map(r=>{const y=g.find(y=>y[0]==r[0]);return y?celda(y,r[0],true):""}).join("")}</tr></tbody></table></div>`}).join("");
+  const cuenta=`${rt.length} carr.`+(info.some(f=>f.pts)?` · ${info.map(f=>f.pts).filter(p=>p!=null).join(" + ")} pts`:"")+(!wec&&nh?` · duelo ${nh[0]}–${nh[1]}`:"");
+  return `<details class="mt-c"><summary><span class="mt-pos${m.pos>=1&&m.pos<=3?" p"+m.pos:""}"><b>${esc(m.txt)}</b><small>${info.length>1?esc(m.c):"Pos"}</small></span><span class="mt-mid"><span class="mt-t">${logoTemp(t)}${esc(TN(tid))}<em>${cuenta}</em></span><span class="mt-e">${equipos}</span></span><span class="mt-n">${bz?"":nt!=null?`<b style="color:${NC(nt)}">${nt}</b><small>nota</small>`:""}</span></summary><div class="mt-d">${det}<div class="mt-pie"><span>${info.length>1?info.map(f=>esc(f.c)+" "+esc(f.txt)).join(" · "):esc(catTxt(t.g))}</span>${tl(tid,"Ver temporada ›")}</div></div></details>`}).join("");
+ return `<div class="mts">${cards}</div><p class="sub">Toca una temporada para ver sus carreras, cada una con los colores de su coche.</p>`;
+}
+
 /* ===== Portada: buscador y categorías ===== */
 const CATINFO={F1:{nom:"Fórmula 1",c:"#e10600",lg:`<span class="lg-f1">F1</span>`,k:"f1 formula 1 formula uno"},
  INDYCAR:{nom:"NTT IndyCar Series",c:"#A3A3A3",k:"indycar indy car cart champ car irl indianapolis"},
@@ -1556,6 +1694,7 @@ function abrir(x){
  else if(x.t=="rk"){st.rg=x.g;st.rc="";ir("rank")}
  else{st.pi=x.i;st.from="ini";ir("pil")}
 }
+function resHTML(x,k,sel){return `<button data-k="${k}" class="${k==sel?"on":""}">${x.t=="pil"?flag(x.i):`<i class="dot" style="background:${x.g?cinfo(x.g).c:"var(--acc)"}"></i>`}<span>${esc(x.t=="pil"?x.lab:x.lab)}</span>${x.t=="pil"?badge(x.i):""}<span class="tp">${x.t=="cat"?"Categoría":x.t=="tem"?"Temporada":x.t=="rk"?"Ranking":x.t=="eq"?"Equipo · "+esc(x.cs.join(" · ")):x.t=="ci"?"Circuito":x.t=="rec"?"Récords":"Piloto · "+esc((D.PG[x.i]||[]).slice(0,2).map(catTxt).join(" · ")+((D.PG[x.i]||[]).length>2?"…":""))}</span></button>`}
 function vistaPortada(f){   // Piloto del día, cumpleaños y tal día como hoy: cada uno en su propia vista (desde los botones de la portada)
  $("#v").innerHTML=`<button class="volver" id="b">‹ Volver</button><div class="hgrid" style="grid-template-columns:1fr;max-width:820px">${f()||'<p class="vacio">Hoy no hay nada que mostrar.</p>'}</div>`;
  $("#b").onclick=()=>volver(()=>ir("ini"));
@@ -1567,7 +1706,7 @@ function vistaIni(){
  const q=$("#hq"),hr=$("#hr");let res=[],sel=0;
  const pinta=()=>{res=buscar(q.value);sel=0;
   if(!q.value.trim()){hr.innerHTML="";return}
-  hr.innerHTML=res.length?res.map((x,k)=>`<button data-k="${k}" class="${k==sel?"on":""}">${x.t=="pil"?flag(x.i):`<i class="dot" style="background:${x.g?cinfo(x.g).c:"var(--acc)"}"></i>`}<span>${esc(x.t=="pil"?x.lab:x.lab)}</span>${x.t=="pil"?badge(x.i):""}<span class="tp">${x.t=="cat"?"Categoría":x.t=="tem"?"Temporada":x.t=="rk"?"Ranking":x.t=="eq"?"Equipo · "+esc(x.cs.join(" · ")):x.t=="ci"?"Circuito":x.t=="rec"?"Récords":"Piloto · "+esc((D.PG[x.i]||[]).slice(0,2).map(catTxt).join(" · ")+((D.PG[x.i]||[]).length>2?"…":""))}</span></button>`).join(""):`<p>Nada coincide con “${esc(q.value)}”.</p>`;pintaFlags()};
+  hr.innerHTML=res.length?res.map((x,k)=>resHTML(x,k,sel)).join(""):`<p>Nada coincide con “${esc(q.value)}”.</p>`;pintaFlags()};
  q.oninput=pinta;
  q.onkeydown=e=>{const b=hr.querySelectorAll("button");if(!b.length)return;
   if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();sel=(sel+(e.key=="ArrowDown"?1:b.length-1))%b.length;b.forEach((x,k)=>x.classList.toggle("on",k==sel))}
@@ -1585,7 +1724,7 @@ function vistaIni(){
  window.onresize=inicio;setTimeout(inicio,0);
  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ir(b.dataset.go));
  trk.onclick=e=>{const b=e.target.closest(".cat");if(b)abrir({t:"cat",g:b.dataset.g})};
- if(matchMedia("(hover:hover)").matches)q.focus();
+ if(matchMedia("(hover:hover)").matches&&!MOVIL())q.focus();
 }
 /* Enlaces propios: #piloto/fernando-alonso, #equipo/…, #temporada/f1/2005, #records… (se pueden compartir y abrir directamente) */
 const TRL={"ø":"o","æ":"ae","ß":"ss","ł":"l","đ":"d","þ":"th","œ":"oe","ı":"i","ð":"d"};
@@ -1632,7 +1771,7 @@ function atras(){
  pon();requestAnimationFrame(pon);setTimeout(pon,60);setTimeout(pon,250);
 }
 const volver=fallback=>{if(PILA.length)history.back();else fallback()};
-window.addEventListener("popstate",e=>{const n=e.state?e.state.g27:null;if(n!=null&&PILA.length&&n<=PILA.length)atras();else ruta()});
+window.addEventListener("popstate",e=>{if(BUS().classList.contains("on")){busOculta();return}const n=e.state?e.state.g27:null;if(n!=null&&PILA.length&&n<=PILA.length)atras();else ruta()});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v=="pil"){st.pi=null;st.from=""}ir(b.dataset.v)});
 $("#v").addEventListener("click",e=>{const ci=e.target.closest("[data-ci]");if(ci){e.preventDefault();e.stopPropagation();return}const q=e.target.closest("[data-eq]");if(q){e.preventDefault();e.stopPropagation();st.eq=+q.dataset.eq;st.efrom=st.v;ir("eq");return}const a=e.target.closest("[data-pi]");if(a){e.preventDefault();st.from=st.v=="rank"?"rank":(st.v=="pil"?st.from:"");st.pi=+a.dataset.pi;ir("pil")}});
 new MutationObserver(()=>{pintaFlags();marca()}).observe($("#v"),{childList:true,subtree:true});
@@ -1647,7 +1786,7 @@ function initR(){
 }
 window.onD2=initR;
 if(window.D2)initR();
-else{const s=document.createElement("script");s.src="d2.ef7bb4a4e2.js";s.async=true;s.onerror=()=>{$("#v").innerHTML='<p class="vacio">No se han podido cargar los datos. Recarga la página.</p>'};document.head.appendChild(s)}
+else{const s=document.createElement("script");s.src="d2.4542752f86.js";s.async=true;s.onerror=()=>{$("#v").innerHTML='<p class="vacio">No se han podido cargar los datos. Recarga la página.</p>'};document.head.appendChild(s)}
 ruta(true);
 </script>
 </body>
