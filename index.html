@@ -1329,7 +1329,7 @@ const logoTemp=t=>{const g=t.g,y=t.y;const k=g=="F2"||g=="GP2"?(y>=2017?"F2":"GP
 function fTemporadas(i){
  const rs=prx(i);
  // todas las temporadas en una tabla, en orden cronológico; el mismo año, primero la que empezó antes (la Fórmula E 2025-26 antes que el WEC 2026)
- const ini=tid=>{const t=D.T.find(x=>x.id==tid);const f=t.c.map(c=>FECHA[c[0]]).filter(Boolean).sort()[0];return f||(t.y+"-12-31")};
+ const ini=tid=>rs.filter(r=>RACE[r[0]].t==tid).map(r=>FECHA[r[0]]).filter(Boolean).sort()[0]||(D.T.find(x=>x.id==tid).y+"-12-31");   // por la primera carrera que corrió el piloto, no por cuándo empezó el campeonato
  const ts=[...new Set(rs.map(x=>RACE[x[0]].t))].sort((a,b)=>ini(a)<ini(b)?-1:ini(a)>ini(b)?1:ti(a)-ti(b));
  const hayW=ts.some(tid=>!MONO(TG(tid))),hayM=ts.some(tid=>MONO(TG(tid)));
  const N=Math.max(...ts.map(tid=>D.T.find(t=>t.id==tid).c.length));
@@ -1812,7 +1812,7 @@ function initR(){
 }
 window.onD2=initR;
 if(window.D2)initR();
-else{const s=document.createElement("script");s.src="d2.d25793560c.js";s.async=true;s.onerror=()=>{$("#v").innerHTML='<p class="vacio">No se han podido cargar los datos. Recarga la página.</p>'};document.head.appendChild(s)}
+else{const s=document.createElement("script");s.src="d2.c78cac06eb.js";s.async=true;s.onerror=()=>{$("#v").innerHTML='<p class="vacio">No se han podido cargar los datos. Recarga la página.</p>'};document.head.appendChild(s)}
 ruta(true);
 </script>
 </body>
