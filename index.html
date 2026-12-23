@@ -1781,7 +1781,7 @@ function foto(){const v=$("#v");return {st:ULTST&&ULTST.v==st.v?ULTST:JSON.parse
  det:[...v.querySelectorAll("details")].map(d=>d.open),sx:[...v.querySelectorAll(".tw,.wrap,.trk")].map(e=>e.scrollLeft),
  sel:[...v.querySelectorAll("[aria-selected]")].map(b=>b.getAttribute("aria-selected"))}}
 function ir(v,volviendo){
- if(!LISTO&&v!="ini"){ESPERA=()=>ir(v,volviendo);$("#v").innerHTML='<p class="cargando">Cargando…</p>';document.body.classList.remove("home");return}
+ if(!LISTO&&v!="ini"){ESPERA=()=>ir(v,volviendo);$("#v").innerHTML=pintaCarga();document.body.classList.remove("home");return}
  if(!volviendo&&st.v){PILA.push(foto());if(PILA.length>60)PILA.shift();try{history.pushState({g27:PILA.length},"",urlDe(v))}catch(e){}}
  st.v=v;document.body.classList.toggle("home",v=="ini");document.body.classList.toggle("ancho",v=="tem"||v=="pil");
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v==(v=="eq"?"equ":v)));
@@ -1812,9 +1812,21 @@ function initR(){
  D.EQ.forEach((x,e)=>{if(EQR[e])IDX.splice(rp,0,{t:"eq",e,g:x[1][0],cs:x[1],lab:x[0],k:norm(x[0]+" "+[...new Set(EQR[e].map(r=>r[3]))].join(" "))})});
  LISTO=true;const f=ESPERA;ESPERA=null;if(f)f();
 }
-window.onD2=initR;
-if(window.D2)initR();
-else{const s=document.createElement("script");s.src="d2.a109b6dd07.js";s.async=true;s.onerror=()=>{$("#v").innerHTML='<p class="vacio">No se han podido cargar los datos. Recarga la página.</p>'};document.head.appendChild(s)}
+// Carga de los resultados: reintenta, y si la app guardó una versión antigua de la web, pide la nueva
+let FALLO="";
+const enPages=/github\.io$/.test(location.hostname);
+const pintaCarga=()=>FALLO?'<div class="vacio"><p>No se han podido cargar los datos.</p><p><small>'+esc(FALLO)+'</small></p><button type="button" onclick="recarga()" style="font:600 16px Barlow,sans-serif;padding:10px 22px;border-radius:12px;border:0;background:#ffb020;color:#111">Recargar</button></div>':'<p class="cargando">Cargando…</p>';
+function recarga(){if(enPages)location.replace(location.pathname+"?v="+Date.now()+location.hash);else location.reload()}
+function fallo(m){FALLO=m;$("#v").innerHTML=pintaCarga();document.body.classList.remove("home")}
+function arranca(){try{initR()}catch(e){fallo("Error: "+(e&&e.message||e))}}
+window.onD2=arranca;
+function cargaD2(n){const s=document.createElement("script");s.src="d2.5ab7aa2a8a.js"+(n&&enPages?"?r="+n:"");s.async=true;
+ s.onerror=()=>{s.remove();if(n<2){setTimeout(()=>cargaD2(n+1),1500);return}
+  let ya=true;try{ya=!!sessionStorage.getItem("g27rec");sessionStorage.setItem("g27rec","1")}catch(e){}
+  if(enPages&&!ya)recarga();else fallo("No se descarga el archivo de resultados. Revisa la conexión.")};
+ document.head.appendChild(s)}
+if(window.D2)arranca();
+else{cargaD2(0);setTimeout(()=>{const c=$("#v .cargando");if(!LISTO&&c)c.insertAdjacentHTML("afterend",'<p class="vacio">La primera vez puede tardar. <a href="#" onclick="recarga();return false">Recargar</a></p>')},15000)}
 ruta(true);
 </script>
 </body>
