@@ -239,7 +239,16 @@ body.home main{max-width:1280px;min-width:0;width:100%;box-sizing:border-box}
 .ar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:400 28px/1 Barlow,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .ar:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
 .ar:disabled{opacity:.2;cursor:default}
-.cat{position:relative;flex:none;scroll-snap-align:center;width:min(74vw,330px);aspect-ratio:4/3.3;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(90% 80% at 50% 35%,color-mix(in srgb,var(--c) 38%,#0b1220),#070b13 80%);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;transition:filter .35s,transform .35s,box-shadow .35s,border-color .35s;font-family:Barlow,sans-serif}
+.cat{position:relative;flex:none;scroll-snap-align:center;width:min(74vw,330px);aspect-ratio:4/4;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(90% 80% at 50% 35%,color-mix(in srgb,var(--c) 38%,#0b1220),#070b13 80%);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;transition:filter .35s,transform .35s,box-shadow .35s,border-color .35s;font-family:Barlow,sans-serif}
+.cat.pila{touch-action:pan-x}
+.cat.doble{touch-action:none}
+.cat .niv{position:absolute;left:50%;transform:translateX(-50%);max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px Barlow,sans-serif;letter-spacing:1px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#dbe3f0}
+.cat .niv.arr{top:10px}
+.cat .niv.aba{bottom:10px}
+.cat .lado{position:absolute;top:50%;margin-top:-22px;width:34px;height:44px;display:grid;place-items:center;font:400 30px/1 Barlow,sans-serif;color:#dbe3f0}
+.cat .lado.izq{left:4px}
+.cat .lado.der{right:4px}
+.cat.doble .lg-img{max-width:52vw}
 .cat .lg{height:120px;display:grid;place-items:center}
 .cat .cn{font:600 13px Barlow,sans-serif;letter-spacing:3px;text-transform:uppercase;opacity:.85}
 .cat .cy{font:400 13px "Share Tech Mono",monospace;color:#b9c4d6}
@@ -1829,10 +1838,27 @@ function vistaPortada(f){   // Piloto del día, cumpleaños y tal día como hoy:
  $("#v").innerHTML=`<button class="volver" id="b">‹ Volver</button><div class="hgrid" style="grid-template-columns:1fr;max-width:820px">${f()||'<p class="vacio">Hoy no hay nada que mostrar.</p>'}</div>`;
  $("#b").onclick=()=>volver(()=>ir("ini"));
 }
+/* Portada: cada tarjeta es una familia; arriba/abajo cambia de categoría dentro de ella (y en F2, a los lados, la F3000) */
+const FAM=[{l:[["LMS"],["WEC"]],b:1},{l:[["LM24"]]},{l:[["ALMS"],["IMSA"],["VPSC"]],b:1},{l:[["F1"],["F2","F3000"],["F3"]]},{l:[["INDYCAR"],["NXT"]]},{l:[["DTM"]]},{l:[["FE"]]},{l:[["WSR"]]},{l:[["ELMS"],["MLMC"]]},{l:[["ASLMS"],["ASLMC"]]}];
+const PISO={};   // nivel y opción elegidos en cada familia (se recuerdan al volver a la portada)
+function familias(){
+ const hay=g=>CARR.includes(g),usadas=new Set();
+ const fs=FAM.map(f=>{const base=f.l[f.b||0][0],l=f.l.map(n=>n.filter(hay)).filter(n=>n.length);l.forEach(n=>n.forEach(g=>usadas.add(g)));return {l,b:Math.max(0,l.findIndex(n=>n.includes(base)))}}).filter(f=>f.l.length);
+ CARR.forEach(g=>{if(!usadas.has(g))fs.push({l:[[g]],b:0})});
+ return fs;
+}
+const nivel=(f,i)=>PISO[i]||(PISO[i]={v:f.b,h:0});
+function tarjeta(f,i){
+ const n=nivel(f,i),ops=f.l[n.v],g=ops[n.h%ops.length],c=cinfo(g);
+ const ts=D.T.filter(t=>t.g==g),an=VACIAS.includes(g)||!ts.length?"Próximamente":`${YT(ts[0].id)}–${YT(ts[ts.length-1].id)} · ${ts.length} temporada${ts.length>1?"s":""}`;
+ const va=(d,cl,fl)=>{const x=f.l[n.v+d];return x?`<span class="niv ${cl}" data-v="${d}">${fl} ${esc(x.map(CATN).join(" / "))}</span>`:""};
+ const lado=ops.length>1?`<span class="lado izq" data-h="1">‹</span><span class="lado der" data-h="1">›</span>`:"";
+ return {g,c,h:`${va(-1,"arr","▲")}${lado}<span class="lg">${c.lg}</span><span class="cn">${esc(c.nom)}</span><span class="cy">${an}</span>${va(1,"aba","▼")}`,cls:(f.l.length>1?" pila":"")+(ops.length>1?" doble":"")};
+}
 function vistaIni(){
- const anios=g=>{const ts=D.T.filter(t=>t.g==g);return `${YT(ts[0].id)}–${YT(ts[ts.length-1].id)} · ${ts.length} temporadas`};
+ const FS=familias();
  $("#v").innerHTML=`<div class="home"><div class="hmarca"><img src="${document.querySelector('.marca img').src}" alt="" width="72" height="72"><div><b>Garaje 27</b><span>Resistencia, Fórmula 1, IndyCar, DTM, Fórmula E, F2, F3000, World Series, Indy NXT, F3, ELMS, Michelin Le Mans Cup, Asian Le Mans Series, Asian Le Mans Cup, IMSA, Le Mans Series y ALMS · resultados, récords y notas</span></div></div><div class="hs"><input id="hq" type="search" autocomplete="off" placeholder="Busca piloto, equipo, categoría o año" aria-label="Buscar piloto, categoría o año"><div id="hr" class="hres" role="listbox"></div></div>
- <div class="esc"><button class="ar" id="ap" aria-label="Categoría anterior">‹</button><div class="trk" id="trk">${[0,1,2].map(k=>CARR.map(g=>{const c=cinfo(g);return `<button class="cat" data-g="${esc(g)}" style="--c:${c.c}" aria-label="${esc(c.nom)}"${k!=1?' aria-hidden="true" tabindex="-1"':""}><span class="lg">${c.lg}</span><span class="cn">${esc(c.nom)}</span><span class="cy">${VACIAS.includes(g)?"Próximamente":anios(g)}</span></button>`}).join("")).join("")}</div><button class="ar" id="an" aria-label="Categoría siguiente">›</button></div><button class="hpdd" data-go="pdd"><span>Piloto del día</span><b>¿Quién es hoy? ›</b></button><div class="hlinks"><button class="hrk" data-go="cum">Hoy cumplen años ›</button><button class="hrk" data-go="tal">Tal día como hoy ›</button></div></div>`;
+ <div class="esc"><button class="ar" id="ap" aria-label="Categoría anterior">‹</button><div class="trk" id="trk">${[0,1,2].map(k=>FS.map((f,x)=>{const d=tarjeta(f,x);return `<div role="button" class="cat${d.cls}" data-fam="${x}" data-g="${esc(d.g)}" style="--c:${d.c.c}" aria-label="${esc(d.c.nom)}"${k!=1?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}>${d.h}</div>`}).join("")).join("")}</div><button class="ar" id="an" aria-label="Categoría siguiente">›</button></div><button class="hpdd" data-go="pdd"><span>Piloto del día</span><b>¿Quién es hoy? ›</b></button><div class="hlinks"><button class="hrk" data-go="cum">Hoy cumplen años ›</button><button class="hrk" data-go="tal">Tal día como hoy ›</button></div></div>`;
  const q=$("#hq"),hr=$("#hr");let res=[],sel=0;
  const pinta=()=>{res=buscar(q.value);sel=0;
   if(!q.value.trim()){hr.innerHTML="";return}
@@ -1850,10 +1876,21 @@ function vistaIni(){
  const paso=()=>{const c=trk.querySelector(".cat");return c?c.offsetWidth+22:300};
  ap.onclick=()=>{centra();trk.scrollBy({left:-paso()})};an.onclick=()=>{centra();trk.scrollBy({left:paso()})};
  let tmo;trk.onscroll=()=>{clearTimeout(tmo);tmo=setTimeout(centra,140)};
- const inicio=()=>{const f1=trk.querySelectorAll(".cat")[CARR.length+Math.max(0,CARR.indexOf("F1"))];if(f1)salta(f1.offsetLeft-(trk.clientWidth-f1.offsetWidth)/2)};
+ const inicio=()=>{const f1=trk.querySelectorAll(".cat")[FS.length+Math.max(0,FS.findIndex(f=>f.l.some(n=>n.includes("F1"))))];if(f1)salta(f1.offsetLeft-(trk.clientWidth-f1.offsetWidth)/2)};
  window.onresize=inicio;setTimeout(inicio,0);
  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ir(b.dataset.go));
- trk.onclick=e=>{const b=e.target.closest(".cat");if(b)abrir({t:"cat",g:b.dataset.g})};
+ const repinta=x=>{const d=tarjeta(FS[x],x);trk.querySelectorAll(`.cat[data-fam="${x}"]`).forEach(b=>{b.innerHTML=d.h;b.className="cat"+d.cls;b.dataset.g=d.g;b.style.setProperty("--c",d.c.c);b.setAttribute("aria-label",d.c.nom)})};
+ const baja=(x,dv)=>{const n=nivel(FS[x],x),v=n.v+dv;if(v<0||v>=FS[x].l.length)return false;n.v=v;n.h=0;repinta(x);return true};
+ const gira=x=>{const n=nivel(FS[x],x);if(FS[x].l[n.v].length<2)return false;n.h=1-n.h;repinta(x);return true};
+ let toque=null,usado=0;
+ trk.addEventListener("touchstart",e=>{const b=e.target.closest(".cat");toque=b?{x:e.touches[0].clientX,y:e.touches[0].clientY,f:+b.dataset.fam}:null},{passive:true});
+ trk.addEventListener("touchend",e=>{if(!toque)return;const dx=e.changedTouches[0].clientX-toque.x,dy=e.changedTouches[0].clientY-toque.y,f=toque.f;toque=null;
+  if(Math.abs(dy)>35&&Math.abs(dy)>1.3*Math.abs(dx)){if(baja(f,dy<0?1:-1))usado=Date.now()}
+  else if(Math.abs(dx)>35&&Math.abs(dx)>1.3*Math.abs(dy)){if(gira(f))usado=Date.now()}},{passive:true});
+ trk.onclick=e=>{if(Date.now()-usado<400)return;const b=e.target.closest(".cat");if(!b)return;const x=+b.dataset.fam,v=e.target.closest("[data-v]");
+  if(v)baja(x,+v.dataset.v);else if(e.target.closest("[data-h]"))gira(x);else abrir({t:"cat",g:b.dataset.g})};
+ trk.onkeydown=e=>{const b=e.target.closest(".cat");if(!b)return;const x=+b.dataset.fam;
+  if(e.key=="Enter"||e.key==" "){e.preventDefault();abrir({t:"cat",g:b.dataset.g})}else if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();baja(x,e.key=="ArrowDown"?1:-1)}else if((e.key=="ArrowLeft"||e.key=="ArrowRight")&&gira(x))e.preventDefault()};
  if(matchMedia("(hover:hover)").matches&&!MOVIL())q.focus();
 }
 /* Enlaces propios: #piloto/fernando-alonso, #equipo/…, #temporada/f1/2005, #records… (se pueden compartir y abrir directamente) */
@@ -1923,7 +1960,7 @@ function fallo(m){FALLO=m;$("#v").innerHTML=pintaCarga();document.body.classList
 function arranca(){try{initR();__P="listos";quitaDiag()}catch(e){fallo("Error: "+(e&&e.message||e))}}
 window.onD2=arranca;
 const quitaDiag=()=>{const c=$("#diag");if(c&&!__E.length)c.remove()};
-function cargaPorScript(n){const s=document.createElement("script");s.src="d2.1c09134aff.js"+(n&&enPages?"?r="+n:"");s.async=true;
+function cargaPorScript(n){const s=document.createElement("script");s.src="d2.66e144c8ad.js"+(n&&enPages?"?r="+n:"");s.async=true;
  s.onload=()=>{if(!window.D2)fallo("El archivo de resultados llegó incompleto o no se pudo leer.")};
  s.onerror=()=>{s.remove();if(n<2){setTimeout(()=>cargaPorScript(n+1),1500);return}fallo("No se descarga el archivo de resultados. Revisa la conexión.")};
  document.head.appendChild(s)}
@@ -1931,7 +1968,7 @@ function cargaPorScript(n){const s=document.createElement("script");s.src="d2.1c
 function cargaD2(n){const x=new XMLHttpRequest();let ult=Date.now(),fin=false;
  const otra=m=>{if(fin)return;fin=true;clearInterval(vig);__P=m;__pinta();if(n<2)cargaD2(n+1);else cargaPorScript(0)};
  const vig=setInterval(()=>{if(Date.now()-ult>20000){x.abort();otra("parada, reintentando")}},2000);
- x.open("GET","d2.1c09134aff.js"+(n?"?r="+n:""));
+ x.open("GET","d2.66e144c8ad.js"+(n?"?r="+n:""));
  x.onprogress=e=>{ult=Date.now();__P="descargando "+(e.loaded/1048576).toFixed(1)+" MB (intento "+(n+1)+")";if($("#diag"))__pinta()};
  x.onerror=()=>otra("error de red");
  x.onload=()=>{if(fin)return;if(x.status!==200){otra("respuesta "+x.status);return}fin=true;clearInterval(vig);
