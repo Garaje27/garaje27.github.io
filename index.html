@@ -564,7 +564,7 @@ a[data-ci]{pointer-events:none;color:inherit!important;text-decoration:none!impo
  /* tablas de temporada: nombre fijo y compactas */
  .wt .sk1{min-width:28px!important;width:28px!important;padding:3px 2px!important}
  .wt .sk2{left:28px!important;max-width:118px!important;min-width:104px}
- .wt .sk2+td:not(.mdc),.wt .sk2+th:not(.mdh),.wt .mdc+td,.wt .mdh+th{display:none}
+ .wt .mdc+td{padding-left:3px;padding-right:3px}.wt .mdc+td .chip{font-size:10px;padding:1px 5px;margin:1px 0}
  .wt .sk2 .pn a{font-size:12.5px}.wt .sk2 .pe .chip{font-size:10px;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:top}
  .wt th.rc,.wt td.w{min-width:32px}
  select{font-size:15px}
@@ -2167,7 +2167,7 @@ function fallo(m){FALLO=m;$("#v").innerHTML=pintaCarga();document.body.classList
 function arranca(){try{initR();__P="listos";quitaDiag()}catch(e){fallo("Error: "+(e&&e.message||e))}}
 window.onD2=arranca;
 const quitaDiag=()=>{const c=$("#diag");if(c&&!__E.length)c.remove()};
-function cargaPorScript(n){const s=document.createElement("script");s.src="d2.4506747322.js"+(n&&enPages?"?r="+n:"");s.async=true;
+function cargaPorScript(n){const s=document.createElement("script");s.src="d2.c0fe6914b8.js"+(n&&enPages?"?r="+n:"");s.async=true;
  s.onload=()=>{if(!window.D2)fallo("El archivo de resultados llegó incompleto o no se pudo leer.")};
  s.onerror=()=>{s.remove();if(n<2){setTimeout(()=>cargaPorScript(n+1),1500);return}fallo("No se descarga el archivo de resultados. Revisa la conexión.")};
  document.head.appendChild(s)}
@@ -2175,7 +2175,7 @@ function cargaPorScript(n){const s=document.createElement("script");s.src="d2.45
 function cargaD2(n){const x=new XMLHttpRequest();let ult=Date.now(),fin=false;
  const otra=m=>{if(fin)return;fin=true;clearInterval(vig);__P=m;__pinta();if(n<2)cargaD2(n+1);else cargaPorScript(0)};
  const vig=setInterval(()=>{if(Date.now()-ult>20000){x.abort();otra("parada, reintentando")}},2000);
- x.open("GET","d2.4506747322.js"+(n?"?r="+n:""));
+ x.open("GET","d2.c0fe6914b8.js"+(n?"?r="+n:""));
  x.onprogress=e=>{ult=Date.now();__P="descargando "+(e.loaded/1048576).toFixed(1)+" MB (intento "+(n+1)+")";if($("#diag"))__pinta()};
  x.onerror=()=>otra("error de red");
  x.onload=()=>{if(fin)return;if(x.status!==200){otra("respuesta "+x.status);return}fin=true;clearInterval(vig);
