@@ -564,7 +564,7 @@ a[data-ci]{pointer-events:none;color:inherit!important;text-decoration:none!impo
  /* tablas de temporada: nombre fijo y compactas */
  .wt .sk1{min-width:28px!important;width:28px!important;padding:3px 2px!important}
  .wt .sk2{left:28px!important;max-width:118px!important;min-width:104px}
- .wt .sk2+td,.wt .sk2+th{display:none}
+ .wt .sk2+td:not(.mdc),.wt .sk2+th:not(.mdh),.wt .mdc+td,.wt .mdh+th{display:none}
  .wt .sk2 .pn a{font-size:12.5px}.wt .sk2 .pe .chip{font-size:10px;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:top}
  .wt th.rc,.wt td.w{min-width:32px}
  select{font-size:15px}
@@ -611,6 +611,16 @@ a[data-ci]{pointer-events:none;color:inherit!important;text-decoration:none!impo
 .fbot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .fbot button{font:600 15px Barlow,sans-serif;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--ink)}
 .fbot button[data-a=ok]{background:#ffb020;border-color:#ffb020;color:#111}.fbot button:disabled{opacity:.45}
+.nbtn{margin-top:4px;font:700 11px Barlow,sans-serif;letter-spacing:.5px;padding:3px 10px;border-radius:9px;border:0;background:rgba(10,14,22,.85);color:#fff;cursor:pointer}
+.fle{display:inline-block;font:700 .5em/1 sans-serif;margin-left:3px;vertical-align:middle}.fcaja .fle{font-size:18px}.fle.up{color:#1fbf5b}.fle.dn{color:#ff4d4d}
+.tv-nt .fle{font-size:20px;background:#0a0e16;border-radius:6px;padding:2px 3px}
+.bn .fle{font-size:10px}
+.mdc{white-space:nowrap}.mdc .pn{display:block}.md{font-weight:700}.mdbz{color:var(--bz)}.mdno{color:var(--mute)}
+.punto{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:3px;vertical-align:middle}.punto.up{background:#1fbf5b}.punto.dn{background:#ff4d4d}
+.fcaja .nin{width:110px;font:700 32px "Barlow Condensed",sans-serif;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);padding:4px}
+.nform{display:flex;gap:5px;justify-content:center}.nform button{flex:1;min-width:0;font:700 15px Barlow,sans-serif;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--surf2);color:var(--ink)}
+.nform button[aria-pressed=true]{background:#ffb020;border-color:#ffb020;color:#111}
+.fcaja .nver strong{font:700 24px "Barlow Condensed",sans-serif;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -680,13 +690,15 @@ const plf=i=>`<a href="#" class="pl" data-pi="${i}">${flag(i)}${esc(D.P[i])}</a>
 function pintaFlags(){if(!FL)return;document.querySelectorAll(".fl[data-cc]:not([data-ok])").forEach(e=>{const s=FL[e.dataset.cc];if(s){e.dataset.ok=1;e.innerHTML=s;if(e.classList.contains("tvfl")){const v=e.querySelector("svg");if(v)v.setAttribute("preserveAspectRatio","xMidYMid meet")}}})}
 try{import("https://cdn.jsdelivr.net/npm/country-flag-icons@1.5.11/string/3x2/+esm").then(m=>{FL=m;pintaFlags()}).catch(()=>{})}catch(e){}
 const VAL=i=>D.V[i]||null;
+const FM={};   // fila -> estado de forma (-3..+3)
+const fle=i=>FM[i]?`<span class="fle ${FM[i]>0?"up":"dn"}" title="Estado de forma ${FM[i]>0?"+":""}${FM[i]}">${FM[i]>0?"▲":"▼"}</span>`:"";
 const RAYA={WEC:["rgba(150,215,255,.75)","",-45],LMS:["rgba(255,255,255,.75)","",45],ELMS:["#06123A","rgba(255,255,255,.45)",-45],MLMC:["#FCE500","rgba(255,255,255,.5)",45],ASLMS:["#00A3A1","rgba(255,255,255,.55)",-45],ALMS:["#C8102E","rgba(255,255,255,.6)",0],VPSC:["#FFD200","rgba(255,255,255,.55)",45],IMSA:["#0B0B0B","rgba(255,255,255,.55)",0]};   // rayas finas sobre el color de la clase: azul claro = WEC, azul oscuro = ELMS
 const NIV=n=>n>=82?"Platino":n>=65?"Oro":"Plata";
 const NC=n=>n==null?"var(--mute)":n>=82?"var(--pl)":n>=65?"var(--or)":"var(--pt)";
 const RANK=D.V.map((v,i)=>[v,i]).filter(([v])=>v&&v[0]!=null).sort((a,b)=>b[0][0]-a[0][0]||b[0][8]-a[0][8]).map(([,i])=>i);
 const RPOS={};RANK.forEach((i,k)=>RPOS[i]=k+1);
-const ring=i=>{const v=VAL(i);if(v&&v[1])return `<div class="av bz" title="Piloto Bronce">B</div>`;if(v&&v[0]!=null)return `<div class="av rt" style="--p:${v[0]};--c:${NC(v[0])}"><span${v[0]>=100?' style="font-size:21px"':""}>${v[0]}</span></div>`;return `<div class="av" title="Sin valoración">–</div>`};
-const badge=i=>{const v=VAL(i);if(v&&v[1])return `<span class="bn b">Bronce</span>`;return v&&v[0]!=null?`<span class="bn" style="color:${NC(v[0])}">${v[0]}</span>`:`<span class="bn" style="color:var(--mute)">–</span>`};
+const ring=i=>{const v=VAL(i);if(v&&v[1])return `<div class="av bz" title="Piloto Bronce">B</div>`;if(v&&v[0]!=null)return `<div class="av rt" style="--p:${v[0]};--c:${NC(v[0])}"><span${v[0]>=100?' style="font-size:21px"':""}>${v[0]}</span></div>${fle(i)}`;return `<div class="av" title="Sin valoración">–</div>`};
+const badge=i=>{const v=VAL(i);if(v&&v[1])return `<span class="bn b">Bronce</span>`;return v&&v[0]!=null?`<span class="bn" style="color:${NC(v[0])}">${v[0]}${fle(i)}</span>`:`<span class="bn" style="color:var(--mute)">–</span>`};
 function grafica(i,ks){
  if(VAL(i)&&VAL(i)[1])return "";
  if(!grafica.rt){grafica.rt={};D.T.forEach(t=>t.c.forEach(r=>grafica.rt[r[0]]=t.id))}
@@ -754,7 +766,7 @@ const carta=(i,ks,mine,pts)=>{
  return `<div class="tv-w" style="--lf:${lv[0]||"#2a3550"};--lt:${lv[1]||"#fff"};--tc:${tc}"><div class="tv">
   <div class="tv-num tv-band">${D.NA[i]?`<span class="fl tvfl" data-cc="${D.NA[i]}" title="${esc(D.PN[D.NA[i]]||D.NA[i])}">${FL&&FL[D.NA[i]]?FL[D.NA[i]].replace("<svg",'<svg preserveAspectRatio="xMidYMid meet"'):emo(D.NA[i])}</span>`:""}</div>
   <div class="tv-nm"><span>${esc(nom)}</span><b>${esc(ape)}</b><i>${esc(u&&u[9]?u[9]:"")}${u&&u[9]&&v?" · ":""}${esc(v?v[3]:"")}</i></div>
-  <div class="tv-nt"><b>${bz?"B":n??"–"}</b><small>${bz?"BRONCE":n==null?"SIN NOTA":NIV(n).toUpperCase()}</small></div>
+  <div class="tv-nt"><b>${bz?"B":n??"–"}${fle(i)}</b><small>${bz?"BRONCE":n==null?"SIN NOTA":NIV(n).toUpperCase()}</small></div>
  </div><div class="tv-st">${st.map(([x,l])=>`<div><b>${x}</b><span>${l}</span></div>`).join("")}</div></div>`;
 };
 
@@ -1311,8 +1323,8 @@ function matriz(t,ks){
    return {k,eqtxt,cars,cel,key:wec?k[2]+"|"+k[5]+"|"+k[6]+"|"+cel:Math.random()}});
   const out=[];for(let j=0;j<filas.length;j++){const a=filas[j];let n=1;while(j+n<filas.length&&filas[j+n].key===a.key)n++;
    const k=a.k,ps=filas.slice(j,j+n);
-   out.push(`<tr><td class="sk1 c${k[2]===1?" b":""}">${k[2]??"–"}</td><td class="sk2">${ps.map(z=>`<span class="pn">${MOVIL()?plm(z.k[3]):plf(z.k[3])}</span>`).join("")}<span class="pe">${a.eqtxt}</span></td><td class="nw">${a.cars}</td>${a.cel}<td class="n b">${k[6]??"–"}</td></tr>`);j+=n-1}
-  return (!MONO(c)?head(c):"")+`<div class="tw"><table class="wt"><thead><tr><th class="sk1">Pos</th><th class="sk2">${wec?"Pilotos y equipo":"Piloto y equipo"}</th><th>Coche</th>${cab}<th>Pts</th></tr></thead><tbody>`+out.join("")+`</tbody></table></div>`;
+   out.push(`<tr><td class="sk1 c${k[2]===1?" b":""}">${k[2]??"–"}</td><td class="sk2">${ps.map(z=>`<span class="pn">${MOVIL()?plm(z.k[3]):plf(z.k[3])}</span>`).join("")}<span class="pe">${a.eqtxt}</span></td><td class="c mdc">${ps.map(z=>`<span class="pn">${media(z.k[3])}</span>`).join("")}</td><td class="nw">${a.cars}</td>${a.cel}<td class="n b">${k[6]??"–"}</td></tr>`);j+=n-1}
+  return (!MONO(c)?head(c):"")+`<div class="tw"><table class="wt"><thead><tr><th class="sk1">Pos</th><th class="sk2">${wec?"Pilotos y equipo":"Piloto y equipo"}</th><th class="mdh">Nota</th><th>Coche</th>${cab}<th>Pts</th></tr></thead><tbody>`+out.join("")+`</tbody></table></div>`;
  }).join("")+leyenda();
 }
 /* ---------- Carrera: resultados ---------- */
@@ -1775,10 +1787,10 @@ const cab27=(g,d)=>d.r.map((r,k)=>`<th class="rc"><a href="#" data-r27="${k}" ti
 function matriz27(g,d,mono){
  if(!d.cl.length)return `<p class="sub">Inscritos por confirmar.</p>`;
  return d.cl.map(b=>{const filas=orden27(b).flatMap(x=>{const cel=d.r.map((r,k)=>cel27(x,x.res[k],gp27(g,k))).join("");const ps=x.p.filter(hay);
-   const fila=(nombres,coche,pts)=>`<tr><td class="sk1 c${x.pos===1?" b":""}">${x.pos??"–"}</td><td class="sk2">${nombres}<span class="pe">${eq27(x,"m")}</span></td><td class="nw">${coche}</td>${cel}<td class="n b">${pts??"–"}</td></tr>`;
-   if(mono)return x.p.map(p=>fila(`<span class="pn">${pil27(p,true)}</span>`,`${num27(x,p[3])} ${coc27(x)}`,x.pts));
-   return [fila((ps.length?ps:[[-1,""]]).map(p=>`<span class="pn">${pil27(p,true)}</span>`).join("")+(ps.length&&ps.length<x.p.length?`<span class="pn">${PC}</span>`:""),`${num27(x,x.n)} ${coc27(x)}`,x.pts)]});
-  return (mono?"":head(b.n))+`<div class="tw"><table class="wt"><thead><tr><th class="sk1">Pos</th><th class="sk2">${mono?"Piloto y equipo":"Pilotos y equipo"}</th><th>Coche</th>${cab27(g,d)}<th>Pts</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`}).join("")+leyenda();
+   const fila=(nombres,coche,pts,quien)=>`<tr><td class="sk1 c${x.pos===1?" b":""}">${x.pos??"–"}</td><td class="sk2">${nombres}<span class="pe">${eq27(x,"m")}</span></td><td class="c mdc">${quien.map(p=>`<span class="pn">${p&&p[0]>=0?media(p[0]):"–"}</span>`).join("")}</td><td class="nw">${coche}</td>${cel}<td class="n b">${pts??"–"}</td></tr>`;
+   if(mono)return x.p.map(p=>fila(`<span class="pn">${pil27(p,true)}</span>`,`${num27(x,p[3])} ${coc27(x)}`,x.pts,[p]));
+   return [fila((ps.length?ps:[[-1,""]]).map(p=>`<span class="pn">${pil27(p,true)}</span>`).join("")+(ps.length&&ps.length<x.p.length?`<span class="pn">${PC}</span>`:""),`${num27(x,x.n)} ${coc27(x)}`,x.pts,ps.length?ps:[null])]});
+  return (mono?"":head(b.n))+`<div class="tw"><table class="wt"><thead><tr><th class="sk1">Pos</th><th class="sk2">${mono?"Piloto y equipo":"Pilotos y equipo"}</th><th class="mdh">Nota</th><th>Coche</th>${cab27(g,d)}<th>Pts</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`}).join("")+leyenda();
 }
 function equipos27(g,d,mono){
  if(!d.cl.length)return `<p class="sub">Inscritos por confirmar.</p>`;
@@ -1908,8 +1920,61 @@ function eligeFoto(s,nombre){
 (async()=>{if(!window.claude||!window.claude.use)return;
  try{const db=await window.claude.use("db");if(!db)return;
   db.collection("fotos").onSnapshot(q=>{q.docs.forEach(d=>{FDB[d.id]=d.data()});ponFoto()},()=>{});
-  const assets=await window.claude.use("assets");if(assets){FED={db,assets};ponFoto()}
+  const assets=await window.claude.use("assets");db.collection("notas").onSnapshot(q=>{let cambia=false;q.docs.forEach(d=>{const x=d.data();if(JSON.stringify(NDB[d.id])!=JSON.stringify(x)){NDB[d.id]=x;cambia=true}});if(cambia){aplicaNotas();repintaNotas()}},()=>{});
+  if(assets){FED={db,assets};ponFoto();ponLapiz()}
  }catch(e){}})();
+
+/* ===== Media editada a mano y estado de forma (-3..+3). Las fijas van en la web; dentro del artifact se editan en la ficha. ===== */
+const NOTAS_FIJAS={};      // slug -> {nota, forma}
+const NDB={};                     // slug -> lo editado en el artifact (manda sobre lo fijo)
+const VORIG={};                   // fila -> valoración calculada, para poder volver a ella
+function datoNota(s){return NDB[s]||NOTAS_FIJAS[s]||null}
+function aplicaNotas(){
+ new Set([...Object.keys(NOTAS_FIJAS),...Object.keys(NDB)]).forEach(s=>{
+  if(!(s in PSI))return;const i=PSI[s],d=datoNota(s);
+  if(!(i in VORIG))VORIG[i]=D.V[i]?D.V[i].slice():null;
+  const o=VORIG[i],f=d.forma||0;delete FM[i];
+  if(d.nota==null&&!f){D.V[i]=o?o.slice():null;return}
+  const base=d.nota!=null?d.nota:o?o[0]:null;
+  if(base==null){D.V[i]=o?o.slice():null;return}
+  const v=o?o.slice():[null,0,null,"",0,0,0,"",0,0,0];
+  v[0]=Math.max(1,Math.min(100,base+f));v[1]=0;v[7]=NIV(v[0]);D.V[i]=v;if(f)FM[i]=f});
+}
+function repintaNotas(){
+ if(!st.v||(!LISTO&&st.v!="ini"))return;const y=window.scrollY;
+ if(st.v=="pil"&&st.pi!=null)ficha();else if(st.v=="tem")vistaTem();else return;
+ pintaFlags();window.scrollTo(0,y);
+}
+function ponLapiz(){
+ if(!FED||st.v!="pil"||st.pi==null)return;
+ const c=$("#v .fic-h .tv-nt");if(!c||c.querySelector(".nbtn"))return;
+ const i=st.pi,b=document.createElement("button");b.type="button";b.className="nbtn";b.textContent="✏️ Editar";b.setAttribute("aria-label","Editar media y estado de forma");
+ b.onclick=()=>editaNota(i);c.appendChild(b);
+}
+function editaNota(i){
+ const s=PSL[i],d=datoNota(s)||{},o=i in VORIG?VORIG[i]:D.V[i];
+ const auto=o&&!o[1]?o[0]:null;let forma=d.forma||0;
+ const m=document.createElement("div");m.className="fmod";
+ m.innerHTML=`<div class="fcaja"><b></b><p>Media general${auto!=null?` (calculada: ${auto})`:""}</p><input class="nin" type="number" inputmode="numeric" min="1" max="100" step="1" aria-label="Media general"><p>Estado de forma</p><div class="nform">${[-3,-2,-1,0,1,2,3].map(n=>`<button type="button" data-f="${n}">${n>0?"+"+n:n}</button>`).join("")}</div><p class="nver" role="status"></p><p class="ferr" role="status"></p><div class="fbot"><button type="button" data-a="no">Cancelar</button><button type="button" data-a="auto">Volver a la calculada</button><button type="button" data-a="ok">Guardar</button></div></div>`;
+ document.body.appendChild(m);m.querySelector("b").textContent=D.P[i];
+ const inp=m.querySelector(".nin"),ver=m.querySelector(".nver"),err=m.querySelector(".ferr");
+ inp.value=d.nota!=null?d.nota:auto!=null?auto:"";
+ const val=()=>{const n=parseInt(inp.value,10);return n>=1&&n<=100?n:null};
+ const pinta=()=>{m.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.f==forma));
+  const n=val();ver.innerHTML=n==null?"Sin media":`Se verá: <strong>${Math.max(1,Math.min(100,n+forma))}</strong> ${forma>0?'<span class="fle up">▲</span>':forma<0?'<span class="fle dn">▼</span>':""}`};
+ inp.oninput=pinta;pinta();
+ const guarda=async doc=>{err.textContent="Guardando…";try{await FED.db.doc("notas/"+s).set(doc);NDB[s]=doc;aplicaNotas();m.remove();repintaNotas()}catch(e){err.textContent="No se ha podido guardar: "+(e&&e.message||e)}};
+ m.onclick=e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.f!=null){forma=+t.dataset.f;pinta();return}
+  const a=t.dataset.a;if(a=="no")m.remove();
+  else if(a=="auto")guarda({nombre:D.P[i],nota:null,forma:0,t:Date.now()});
+  else if(a=="ok"){const n=val();if(inp.value!==""&&n==null){err.textContent="Pon un número del 1 al 100.";return}
+   if(forma&&n==null){err.textContent="Para el estado de forma hace falta una media.";return}
+   guarda({nombre:D.P[i],nota:n===auto?null:n,forma,t:Date.now()})}};
+}
+/* puntito / media en las tablas de temporada */
+const media=i=>{const v=VAL(i);if(v&&v[1])return `<span class="md mdbz">B</span>`;if(!v||v[0]==null)return `<span class="md mdno">–</span>`;
+ return `<span class="md" style="color:${NC(v[0])}">${v[0]}${FM[i]?`<i class="punto ${FM[i]>0?"up":"dn"}" title="Estado de forma ${FM[i]>0?"+":""}${FM[i]}"></i>`:""}</span>`};
 
 /* ===== Portada: buscador y categorías ===== */
 const CATINFO={F1:{nom:"Fórmula 1",c:"#e10600",lg:`<span class="lg-f1">F1</span>`,k:"f1 formula 1 formula uno"},
@@ -2083,7 +2148,7 @@ const volver=fallback=>{if(PILA.length)history.back();else fallback()};
 window.addEventListener("popstate",e=>{if(BUS().classList.contains("on")){busOculta();return}const n=e.state?e.state.g27:null;if(n!=null&&PILA.length&&n<=PILA.length)atras();else ruta()});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v=="pil"){st.pi=null;st.from=""}ir(b.dataset.v)});
 $("#v").addEventListener("click",e=>{const ci=e.target.closest("[data-ci]");if(ci){e.preventDefault();e.stopPropagation();return}const q=e.target.closest("[data-eq]");if(q){e.preventDefault();e.stopPropagation();st.eq=+q.dataset.eq;st.efrom=st.v;ir("eq");return}const a=e.target.closest("[data-pi]");if(a){e.preventDefault();st.from=st.v=="rank"?"rank":(st.v=="pil"?st.from:"");st.pi=+a.dataset.pi;ir("pil")}});
-new MutationObserver(()=>{pintaFlags();marca();if(typeof ponFoto=="function")ponFoto()}).observe($("#v"),{childList:true,subtree:true});
+new MutationObserver(()=>{pintaFlags();marca();if(typeof ponFoto=="function")ponFoto();if(typeof ponLapiz=="function")ponLapiz()}).observe($("#v"),{childList:true,subtree:true});
 // Segunda parte de los datos (resultados): se rellenan las tablas auxiliares y se sigue con lo que estuviera esperando
 function initR(){
  if(LISTO)return;const z=window.D2;Object.keys(z).forEach(k=>{if(k!="R"&&k!="K")D[k]=z[k]});D.R=DEC(z.R);D.K=DEC(z.K);
@@ -2102,7 +2167,7 @@ function fallo(m){FALLO=m;$("#v").innerHTML=pintaCarga();document.body.classList
 function arranca(){try{initR();__P="listos";quitaDiag()}catch(e){fallo("Error: "+(e&&e.message||e))}}
 window.onD2=arranca;
 const quitaDiag=()=>{const c=$("#diag");if(c&&!__E.length)c.remove()};
-function cargaPorScript(n){const s=document.createElement("script");s.src="d2.01b8d9cd94.js"+(n&&enPages?"?r="+n:"");s.async=true;
+function cargaPorScript(n){const s=document.createElement("script");s.src="d2.4506747322.js"+(n&&enPages?"?r="+n:"");s.async=true;
  s.onload=()=>{if(!window.D2)fallo("El archivo de resultados llegó incompleto o no se pudo leer.")};
  s.onerror=()=>{s.remove();if(n<2){setTimeout(()=>cargaPorScript(n+1),1500);return}fallo("No se descarga el archivo de resultados. Revisa la conexión.")};
  document.head.appendChild(s)}
@@ -2110,7 +2175,7 @@ function cargaPorScript(n){const s=document.createElement("script");s.src="d2.01
 function cargaD2(n){const x=new XMLHttpRequest();let ult=Date.now(),fin=false;
  const otra=m=>{if(fin)return;fin=true;clearInterval(vig);__P=m;__pinta();if(n<2)cargaD2(n+1);else cargaPorScript(0)};
  const vig=setInterval(()=>{if(Date.now()-ult>20000){x.abort();otra("parada, reintentando")}},2000);
- x.open("GET","d2.01b8d9cd94.js"+(n?"?r="+n:""));
+ x.open("GET","d2.4506747322.js"+(n?"?r="+n:""));
  x.onprogress=e=>{ult=Date.now();__P="descargando "+(e.loaded/1048576).toFixed(1)+" MB (intento "+(n+1)+")";if($("#diag"))__pinta()};
  x.onerror=()=>otra("error de red");
  x.onload=()=>{if(fin)return;if(x.status!==200){otra("respuesta "+x.status);return}fin=true;clearInterval(vig);
@@ -2119,6 +2184,7 @@ function cargaD2(n){const x=new XMLHttpRequest();let ult=Date.now(),fin=false;
  x.send()}
 if(window.D2)arranca();
 else{cargaD2(0);setTimeout(()=>{if(!LISTO||$("#v .cargando"))__pinta()},6000);setTimeout(()=>{const c=$("#v .cargando");if(!LISTO&&c)c.insertAdjacentHTML("afterend",'<p class="vacio">La primera vez puede tardar. <a href="#" onclick="recarga();return false">Recargar</a></p>')},15000)}
+aplicaNotas();
 ruta(true);
 </script>
 </body>
