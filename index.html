@@ -1925,7 +1925,7 @@ function eligeFoto(s,nombre){
  }catch(e){}})();
 
 /* ===== Media editada a mano y estado de forma (-3..+3). Las fijas van en la web; dentro del artifact se editan en la ficha. ===== */
-const NOTAS_FIJAS={};      // slug -> {nota, forma}
+const NOTAS_FIJAS={"alex-albon": {"nota": 80, "forma": -3}, "alex-dunne": {"nota": null, "forma": 2}, "arvid-lindblad": {"nota": 73, "forma": 0}, "charles-leclerc": {"nota": 88, "forma": -1}, "gabriele-mini": {"nota": 71, "forma": 0}, "george-russell": {"nota": 86, "forma": -2}, "kimi-antonelli": {"nota": 87, "forma": 3}, "liam-lawson": {"nota": null, "forma": 3}, "nikola-tsolov": {"nota": 74, "forma": 0}, "oscar-piastri": {"nota": 83, "forma": 0}, "rafael-camara": {"nota": 75, "forma": 0}, "valtteri-bottas": {"nota": 81, "forma": -3}, "yuki-tsunoda": {"nota": 77, "forma": 0}};      // slug -> {nota, forma}
 const NDB={};                     // slug -> lo editado en el artifact (manda sobre lo fijo)
 const VORIG={};                   // fila -> valoración calculada, para poder volver a ella
 function datoNota(s){return NDB[s]||NOTAS_FIJAS[s]||null}
@@ -2167,7 +2167,7 @@ function fallo(m){FALLO=m;$("#v").innerHTML=pintaCarga();document.body.classList
 function arranca(){try{initR();__P="listos";quitaDiag()}catch(e){fallo("Error: "+(e&&e.message||e))}}
 window.onD2=arranca;
 const quitaDiag=()=>{const c=$("#diag");if(c&&!__E.length)c.remove()};
-function cargaPorScript(n){const s=document.createElement("script");s.src="d2.c0fe6914b8.js"+(n&&enPages?"?r="+n:"");s.async=true;
+function cargaPorScript(n){const s=document.createElement("script");s.src="d2.b9b74066ba.js"+(n&&enPages?"?r="+n:"");s.async=true;
  s.onload=()=>{if(!window.D2)fallo("El archivo de resultados llegó incompleto o no se pudo leer.")};
  s.onerror=()=>{s.remove();if(n<2){setTimeout(()=>cargaPorScript(n+1),1500);return}fallo("No se descarga el archivo de resultados. Revisa la conexión.")};
  document.head.appendChild(s)}
@@ -2175,7 +2175,7 @@ function cargaPorScript(n){const s=document.createElement("script");s.src="d2.c0
 function cargaD2(n){const x=new XMLHttpRequest();let ult=Date.now(),fin=false;
  const otra=m=>{if(fin)return;fin=true;clearInterval(vig);__P=m;__pinta();if(n<2)cargaD2(n+1);else cargaPorScript(0)};
  const vig=setInterval(()=>{if(Date.now()-ult>20000){x.abort();otra("parada, reintentando")}},2000);
- x.open("GET","d2.c0fe6914b8.js"+(n?"?r="+n:""));
+ x.open("GET","d2.b9b74066ba.js"+(n?"?r="+n:""));
  x.onprogress=e=>{ult=Date.now();__P="descargando "+(e.loaded/1048576).toFixed(1)+" MB (intento "+(n+1)+")";if($("#diag"))__pinta()};
  x.onerror=()=>otra("error de red");
  x.onload=()=>{if(fin)return;if(x.status!==200){otra("respuesta "+x.status);return}fin=true;clearInterval(vig);
