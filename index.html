@@ -580,25 +580,6 @@ a[data-ci]{pointer-events:none;color:inherit!important;text-decoration:none!impo
  #popc{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none}
  #popc .pb{max-height:50vh}
 }
-.b27{padding:8px 14px;font-size:15px}
-.pc{color:var(--mute);font-style:italic}
-.p27h{display:flex;gap:14px;align-items:center;border-bottom:4px solid var(--c);padding-bottom:10px}
-.p27h .lg-img,.p27h svg{max-width:110px;max-height:56px;width:auto;height:auto}
-.p27h h2{margin:0}.p27h p{margin:2px 0 0}
-.cal27{display:flex;flex-wrap:wrap;gap:6px}
-.cal27 span{display:grid;justify-items:center;min-width:54px;padding:5px 8px;background:var(--surf);border:1px solid var(--line);border-radius:6px;font:700 15px "Barlow Condensed","Arial Narrow",sans-serif}
-.cal27 small{font:400 11px Barlow,sans-serif;color:var(--mute)}
-.g27{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.c27{background:var(--surf);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.h27c{display:flex;gap:10px;align-items:center;padding:8px 10px}
-.h27c .num{font:700 24px "Barlow Condensed","Arial Narrow",sans-serif;min-width:34px;text-align:center}
-.h27c div{display:grid;line-height:1.25}.h27c small{opacity:.85}
-.c27 ul{list-style:none;margin:0;padding:4px 10px}
-.c27 li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.c27 li:last-child{border:0}
-.dn27{min-width:28px;text-align:right;color:var(--mute);font-weight:600}
-.r27.m1{background:#f7d774;color:#111}.r27.m2{background:#d8dde3;color:#111}.r27.m3{background:#e8b98a;color:#111}
-.r27 sup{font-size:9px;margin-left:1px}
-.filtros .b27{border:1px solid var(--acc);border-radius:8px;color:var(--acc);background:none;letter-spacing:0;text-transform:none;font:600 15px Barlow,sans-serif;white-space:nowrap;min-height:0;width:auto;margin:0}
 .tv.con-foto{grid-template-columns:176px minmax(0,1fr) 150px!important;height:auto;clip-path:none;border-radius:14px;align-items:center;column-gap:24px}
 .tv.con-foto .tv-num{display:none}
 .tv-foto{width:176px;height:235px;margin:14px 0 14px 18px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
@@ -675,13 +656,16 @@ const SOPORTE=g=>g=="F2"||g=="GP2"||g=="F3"||g=="F3000"||g=="WSR"||g=="NXT"||g==
 const CATN=g=>({F1:"Fórmula 1",F2:"F2/GP2",F3:"F3/GP3",INDYCAR:"IndyCar",FE:"Fórmula E",WSR:"World Series",NXT:"Indy NXT/Lights",ELMS:"ELMS",MLMC:"Michelin Le Mans Cup",ASLMS:"Asian Le Mans Series",ASLMC:"Asian Le Mans Cup",VPSC:"IMSA VP Challenge",LMS:"Le Mans Series",ALMS:"ALMS",LM24:"24 Horas de Le Mans",IMSA:"IMSA"})[g]||g;
 const ENC=g=>g=="WEC"?"en el WEC":g=="INDYCAR"?"en la IndyCar":g=="DTM"?"en el DTM":g=="FE"?"en la Fórmula E":g=="F2"?"en la F2/GP2":g=="F3"?"en la F3/GP3":g=="F3000"?"en la F3000":g=="WSR"?"en la World Series":g=="NXT"?"en la Indy NXT/Lights":g=="ELMS"?"en la ELMS":g=="MLMC"?"en la Michelin Le Mans Cup":g=="ASLMS"?"en la Asian Le Mans Series":g=="VPSC"?"en la IMSA VP Challenge":g=="LMS"?"en la Le Mans Series":g=="ALMS"?"en la ALMS":g=="LM24"?"en las 24 Horas de Le Mans":g=="IMSA"?"en la IMSA":"en "+(g=="F1"?"F1":g);
 const RACE={};D.T.forEach(t=>t.c.forEach((r,ix)=>RACE[r[0]]={t:t.id,cod:r[1],circ:(r[2]||"").split(" (")[0],ord:ix}));
-const TN=id=>D.T.find(t=>t.id==id).n, ti=id=>D.T.findIndex(t=>t.id==id);
-const YT=id=>{const t=D.T.find(t=>t.id==id);return String(t.g=="FE"&&t.y?t.y:String(t.n).slice(0,4))};   // año al que cuenta la temporada (Fórmula E 2025-26 -> 2026)
-const TG=id=>D.T.find(t=>t.id==id).g, TNL=id=>TG(id)+" "+TN(id);
-const ultima=g=>D.T.filter(t=>t.g==g).slice(-1)[0].id;
+const TN=id=>id<0?N27N(G27(id)):D.T.find(t=>t.id==id).n, ti=id=>id<0?1e6:D.T.findIndex(t=>t.id==id);
+const YT=id=>{if(id<0)return "2027";const t=D.T.find(t=>t.id==id);return String(t.g=="FE"&&t.y?t.y:String(t.n).slice(0,4))};   // año al que cuenta la temporada (Fórmula E 2025-26 -> 2026)
+const TG=id=>id<0?G27(id):D.T.find(t=>t.id==id).g, TNL=id=>TG(id)+" "+TN(id);
+const ultima=g=>{const t=D.T.filter(t=>t.g==g).slice(-1)[0];return t&&t.id};
+// temporada 2027 (datos aparte): sus identificadores son negativos
+const ID27=g=>-1-D.N27G.indexOf(g), G27=id=>D.N27G[-1-id], N27N=g=>g=="FE"?"2026-27":"2027";
+const abreT=g=>g=="ASLMS"||!ultima(g)?ID27(g):ultima(g);   // al entrar en una categoría: la 2027 solo donde ya se está corriendo
 const st={g:D.G[0],t:ultima(D.G[0]),c:null,cl:"",pi:null,q:""};
-const gSel=()=>`<select id="s0" aria-label="Categoría">${D.G.map(g=>`<option value="${g}"${g==st.g?" selected":""}>${CATN(g)}</option>`).join("")}</select>`;
-const gOn=f=>{const e=$("#s0");if(e)e.onchange=x=>{st.g=x.target.value;st.t=ultima(st.g);st.c=null;st.cl="";f()}};
+const gSel=()=>`<select id="s0" aria-label="Categoría">${CARR.map(g=>`<option value="${g}"${g==st.g?" selected":""}>${CATN(g)}</option>`).join("")}</select>`;
+const gOn=f=>{const e=$("#s0");if(e)e.onchange=x=>{st.g=x.target.value;st.t=abreT(st.g);st.r27=0;st.c=null;st.cl="";f()}};
 const sty=i=>{const p=D.LV[i]||[];return(p[0]?"background:"+p[0]+";":"")+(p[1]?"color:"+p[1]+";":"")};
 const chip=(t,i,k)=>`<span class="chip ${k||""}" style="${sty(i)}">${esc(t)}</span>`;
 // Recuadro con los colores de su casco más conocido (cascos.csv); si no los tenemos, los de su coche más habitual
@@ -728,7 +712,7 @@ function grafica(i,ks){
 }
 const ord=n=>n==null?"–":n+".º";
 const opt=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(l)}</option>`).join("");
-const tOpts=()=>opt(D.T.filter(t=>t.g==st.g).reverse().map(t=>[t.id,t.n]),st.t);
+const tOpts=()=>opt((D.N27G.includes(st.g)?[[ID27(st.g),N27N(st.g)]]:[]).concat(D.T.filter(t=>t.g==st.g).reverse().map(t=>[t.id,t.n])),st.t);
 const clases=rows=>[...new Set(rows.map(r=>r[1]))].sort((a,b)=>D.CL.indexOf(a)-D.CL.indexOf(b));
 const posTxt=r=>r[5]!=null?r[5]:(r[6]||"–");
 const head=c=>`<div class="cl"><i style="background:${cc(c)}"></i>${esc(c)}</div>`;
@@ -1754,38 +1738,93 @@ function temporadasMovil(i,ts,rs){
  return `<div class="mts">${cards}</div><p class="sub">Toca una temporada para ver sus carreras, cada una con los colores de su coche.</p>`;
 }
 
-/* ---------- Temporada 2027: inscritos, calendario y lo que se vaya corriendo (no cuenta para notas) ---------- */
-setTimeout(()=>D.N27G.forEach(g=>IDX.push({t:"prox",g,lab:CATN(g)+" 2027",k:norm(g+" "+cinfo(g).k+" "+CATN(g)+" 2027 temporada proxima")})),0);
-const PC='<span class="pc">Por confirmar</span>';
-const plP=p=>{if(p[0]>=0)return plf(p[0]);if(!p[1])return PC;const cc=p[2];return (cc?`<span class="fl" data-cc="${cc}" title="${esc(D.PN[cc]||cc)}">${FL&&FL[cc]?FL[cc]:emo(cc)}</span> `:"")+esc(p[1])};
-function tabla27(d,b){
- const cs=b.e.filter(x=>x.res.length).sort((a,z)=>(a.pos??99)-(z.pos??99));if(!cs.length)return "";
- const n=d.r.length;
- return `<div class="tw"><table class="wt"><thead><tr><th>Pos</th><th>Coche</th>${d.r.map((r,k)=>`<th class="c">${esc(r)}<div class="sub">R${k+1}</div></th>`).join("")}<th>Pts</th></tr></thead><tbody>${cs.map(x=>`<tr><td class="c${x.pos==1?" b":""}">${x.pos??"–"}</td><td class="nw">${x.n?`<span class="chip n"${x.c?` style="background:${x.c[0]};color:${x.c[1]}"`:""}>${esc(x.n)}</span> `:""}${esc(x.e)}<div class="sub">${x.p.filter(p=>p[0]>=0||p[1]).map(p=>esc(ape27(p))).join(" / ")}</div></td>${x.res.map(r=>!r?"<td></td>":`<td class="c r27${/^\d+$/.test(r[0])&&+r[0]<=3?" m"+r[0]:""}">${esc(r[0])}${r[1]?'<sup title="Pole">P</sup>':""}</td>`).join("")}<td class="n b">${x.pts??"–"}</td></tr>`).join("")}</tbody></table></div>`;
-}
+/* ---------- Temporada 2027: se elige y se ve como cualquier otra, pero sus datos van aparte (no cuentan para notas ni récords) ---------- */
+// nombre de cada carrera y circuito (solo los que se saben seguro)
+const GPN={BAR:"Baréin",YED:"Arabia Saudí",AUS:"Australia",JAP:"Japón",CHI:"China",MIA:"Miami",CAN:"Canadá",MON:"Mónaco",POR:"Portugal",UK:"Gran Bretaña",AUT:"Austria",BEL:"Bélgica",HUN:"Hungría",ITA:"Italia",ESP:"España",BAK:"Azerbaiyán",AZE:"Azerbaiyán",TUR:"Turquía",SIN:"Singapur",USA:"Estados Unidos",MEX:"México",BRA:"Brasil",LAV:"Las Vegas",CAT:"Catar",UAE:"Abu Dabi",EAU:"Abu Dabi",QAT:"Catar",IMO:"Imola","LE MANS":"Le Mans",BAH:"Baréin",FRA:"Francia",JER:"Jerez",SPA:"Spa",BCN:"Barcelona",
+ COTA:"Austin (COTA)",SAY:"SAY",BER:"Berlín",HOL:"Países Bajos",SHA:"Shanghái",TOK:"Tokio",OSC:"Oschersleben",LAU:"Lausitzring",NOR:"Norisring",ZAN:"Zandvoort",NUR:"Nürburgring",SAC:"Sachsenring",HOC:"Hockenheim",
+ DAY:"Daytona",SEB:"Sebring","LG B":"Long Beach",LAG:"Laguna Seca",DET:"Detroit",WAT:"Watkins Glen","R AM":"Road America",VIR:"Virginia",IND:"Indianápolis",PLM:"Road Atlanta","ST. P":"St. Petersburg",PHO:"Phoenix",ARL:"Arlington","L B":"Long Beach",INDI:"Indianápolis",I500:"500 Millas de Indianápolis",BOM:"Gateway","M-OH":"Mid-Ohio",MAR:"Markham",MIL:"Milwaukee"};
+const CIR={YED:"Circuito urbano de Yeda",MIA:"Autódromo Internacional de Miami",MON:"Circuito de Mónaco",IMO:"Autodromo Enzo e Dino Ferrari",BEL:"Circuit de Spa-Francorchamps",SPA:"Circuit de Spa-Francorchamps",AUT:"Red Bull Ring",MEX:"Autódromo Hermanos Rodríguez",COTA:"Circuit of the Americas",BCN:"Circuit de Barcelona-Catalunya","LE MANS":"Circuit de la Sarthe",SHA:"Shanghai International Circuit",CAN:"Circuito Gilles Villeneuve"};
+const CIRG={F1:{BAR:"Bahrain International Circuit",AUS:"Albert Park",JAP:"Suzuka",CHI:"Shanghai International Circuit",UK:"Silverstone Circuit",HUN:"Hungaroring",ITA:"Autodromo Nazionale Monza",ESP:"Madring",BAK:"Circuito urbano de Bakú",SIN:"Circuito urbano de Marina Bay",USA:"Circuit of the Americas",BRA:"Autódromo José Carlos Pace",LAV:"Circuito urbano de Las Vegas",CAT:"Losail International Circuit",UAE:"Yas Marina"},
+ WEC:{QAT:"Losail International Circuit",UK:"Silverstone Circuit",BRA:"Autódromo José Carlos Pace",USA:"Circuit of the Americas",JAP:"Fuji Speedway",BAH:"Bahrain International Circuit"},
+ IMSA:{DAY:"Daytona International Speedway",SEB:"Sebring International Raceway","LG B":"Circuito urbano de Long Beach",DET:"Circuito urbano de Detroit",WAT:"Watkins Glen",CAN:"Mosport Park","R AM":"Road America",VIR:"Virginia International Raceway",IND:"Indianapolis Motor Speedway",PLM:"Road Atlanta"},
+ ELMS:{FRA:"Circuit Paul Ricard",UK:"Silverstone Circuit",POR:"Autódromo Internacional do Algarve"},MLMC:{FRA:"Circuit Paul Ricard",UK:"Silverstone Circuit",POR:"Autódromo Internacional do Algarve"},
+ ASLMS:{FRA:"Circuit Paul Ricard",POR:"Autódromo Internacional do Algarve"},ASLMC:{FRA:"Circuit Paul Ricard",POR:"Autódromo Internacional do Algarve"},
+ FE:{BRA:"São Paulo Street Circuit",BER:"Tempelhof Airport Street Circuit",TOK:"Tokyo Street Circuit"},
+ INDYCAR:{"ST. P":"Circuito urbano de St. Petersburg",PHO:"Phoenix Raceway",ARL:"Circuito urbano de Arlington",BAR:"Barber Motorsports Park","L B":"Circuito urbano de Long Beach",INDI:"Indianapolis Motor Speedway",I500:"Indianapolis Motor Speedway",DET:"Circuito urbano de Detroit",BOM:"World Wide Technology Raceway","R AM":"Road America","M-OH":"Mid-Ohio Sports Car Course",POR:"Portland International Raceway",MAR:"Circuito urbano de Markham",MIL:"Milwaukee Mile",MON:"WeatherTech Raceway Laguna Seca"}};
+const COD27={INDYCAR:{BAR:"Barber",MON:"Laguna Seca",POR:"Portland",BCN:"BCN"}};
+const nom27=(g,c)=>(COD27[g]||{})[c]||GPN[c]||c;
+const gp27=(g,k)=>{const r=D.N27[g].r,c=r[k],n=r.filter(x=>x==c).length,i=r.slice(0,k).filter(x=>x==c).length;return (n>1?`Carrera ${i+1} · `:"")+nom27(g,c)};
+const cir27=(g,c)=>(CIRG[g]||{})[c]||(g=="INDYCAR"?"":CIR[c]||"");
+
+const PC='<span class="sub"><i>Por confirmar</i></span>';
+const hay=p=>p[0]>=0||!!p[1];
+const flc=cc=>cc?`<span class="fl" data-cc="${cc}" title="${esc(D.PN[cc]||cc)}">${FL&&FL[cc]?FL[cc]:emo(cc)}</span>`:"";
+const pil27=(p,corto)=>p[0]>=0?(corto&&MOVIL()?plm(p[0]):plf(p[0])):p[1]?flc(p[2])+esc(p[1]):PC;
 const ape27=p=>p[0]>=0?tc(ape(p[0])):tc(p[1].split(" ").slice(1).join(" ")||p[1]);
-function coche27(x,mono){
- const c=x.c||["var(--line)","var(--ink)"];
- return `<div class="c27" style="--e:${c[0]}"><div class="h27c" style="background:${c[0]};color:${c[1]}">${x.n?`<b class="num">${esc(x.n)}</b>`:""}<div><b>${esc(x.e)}</b><small>${esc(x.m)}</small></div></div><ul>${x.p.map(p=>`<li>${mono?`<span class="dn27">${p[3]?esc(p[3]):"–"}</span>`:""}<span>${plP(p)}</span></li>`).join("")}</ul></div>`;
+const sc=x=>x.c?`background:${x.c[0]};color:${x.c[1]}`:"";
+let EQIX=null;
+const eq27=(x,k)=>{if(!EQIX){EQIX={};D.EQ.forEach((e,i)=>EQIX[norm(e[0])]=i)}const i=EQIX[norm(x.e)];return i!=null?`<a href="#" class="chip ${k||""}" data-eq="${i}" style="${sc(x)}">${esc(x.e)}</a>`:`<span class="chip ${k||""}" style="${sc(x)}">${esc(x.e)}</span>`};
+const num27=(x,n)=>n?`<span class="chip n" style="${sc(x)}">${esc(n)}</span>`:"";
+const coc27=x=>x.m?`<span class="chip m" style="${sc(x)}">${esc(x.m)}</span>`:"";
+const cel27=(x,r,tit)=>{if(!r)return `<td class="w r0"></td>`;const p=/^\d+$/.test(r[0])?+r[0]:null;return `<td class="w${p===1?" g":p===2?" s":p===3?" bz":""}${p==null?" dn":""}" style="${sc(x)}" title="${esc(tit+(r[1]?" · pole":""))}">${esc(r[0])}</td>`};
+const orden27=b=>b.e.map((x,k)=>[x,k]).sort((a,z)=>(a[0].pos??999)-(z[0].pos??999)||a[1]-z[1]).map(a=>a[0]);
+const cab27=(g,d)=>d.r.map((r,k)=>`<th class="rc"><a href="#" data-r27="${k}" title="${esc(gp27(g,k))}">${esc(r=="LE MANS"?"LM":r)}</a></th>`).join("");
+
+function matriz27(g,d,mono){
+ if(!d.cl.length)return `<p class="sub">Inscritos por confirmar.</p>`;
+ return d.cl.map(b=>{const filas=orden27(b).flatMap(x=>{const cel=d.r.map((r,k)=>cel27(x,x.res[k],gp27(g,k))).join("");const ps=x.p.filter(hay);
+   const fila=(nombres,coche,pts)=>`<tr><td class="sk1 c${x.pos===1?" b":""}">${x.pos??"–"}</td><td class="sk2">${nombres}<span class="pe">${eq27(x,"m")}</span></td><td class="nw">${coche}</td>${cel}<td class="n b">${pts??"–"}</td></tr>`;
+   if(mono)return x.p.map(p=>fila(`<span class="pn">${pil27(p,true)}</span>`,`${num27(x,p[3])} ${coc27(x)}`,x.pts));
+   return [fila((ps.length?ps:[[-1,""]]).map(p=>`<span class="pn">${pil27(p,true)}</span>`).join("")+(ps.length&&ps.length<x.p.length?`<span class="pn">${PC}</span>`:""),`${num27(x,x.n)} ${coc27(x)}`,x.pts)]});
+  return (mono?"":head(b.n))+`<div class="tw"><table class="wt"><thead><tr><th class="sk1">Pos</th><th class="sk2">${mono?"Piloto y equipo":"Pilotos y equipo"}</th><th>Coche</th>${cab27(g,d)}<th>Pts</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`}).join("")+leyenda();
 }
-function vistaProx(){
- if(!D.N27[st.g27])st.g27="F1";
- const g=st.g27,d=D.N27[g],c=cinfo(g),mono=["F1","F2","F3","FE","INDYCAR","NXT"].includes(g);
- const hayRes=d.cl.some(b=>b.e.some(x=>x.res.length));
- const cab=b=>b.n?`<h3 class="rh"><i style="background:${b.c||cc(b.n)}"></i>${esc(b.n)}</h3>`:"";
- let h=`<button class="volver" id="b">‹ Volver</button><div class="filtros"><select id="s27" aria-label="Categoría">${opt(D.N27G.map(k=>[k,CATN(k)]),g)}</select></div>
- <div class="p27" style="--c:${c.c}"><div class="p27h">${c.lg}<div><h2>Temporada ${esc(d.a)}</h2><p class="sub">${hayRes?"En juego":"Próxima temporada"} · todavía no cuenta para las notas</p></div></div>
- <h3>Calendario</h3>${d.r.length?`<div class="cal27">${d.r.map((r,k)=>`<span><small>R${k+1}</small>${esc(r)}</span>`).join("")}</div>`:`<p>${PC}</p>`}`;
- if(hayRes)h+=`<h3>Clasificación</h3><p class="sub solo-movil">Desliza la tabla hacia la derecha para ver todas las carreras</p>${d.cl.map(b=>{const t=tabla27(d,b);return t?cab(b)+t:""}).join("")}`;
- h+=`<h3>${mono?"Pilotos y equipos":"Inscritos"}</h3>`+(d.cl.length?d.cl.map(b=>cab(b)+`<div class="g27">${b.e.map(x=>coche27(x,mono)).join("")}</div>`).join(""):`<p>${PC}</p>`)+"</div>";
- $("#v").innerHTML=h;
- $("#b").onclick=()=>volver(()=>ir("ini"));
- $("#s27").onchange=e=>{st.g27=e.target.value;vistaProx();window.scrollTo(0,0)};
+function equipos27(g,d,mono){
+ if(!d.cl.length)return `<p class="sub">Inscritos por confirmar.</p>`;
+ if(mono){const xs=orden27(d.cl[0]);return `<div class="tw"><table class="wt"><thead><tr><th>Pos</th><th>${g=="F1"?"Constructor":"Equipo"}</th><th>Nº</th>${cab27(g,d)}<th>Pts</th></tr></thead><tbody>${xs.map(x=>x.p.map((p,j)=>`<tr>${j?"":`<td rowspan="${x.p.length}" class="c">–</td><td rowspan="${x.p.length}" class="nw">${eq27(x)}</td>`}<td class="c">${num27(x,p[3])||"–"}</td>${d.r.map((r,k)=>cel27(x,null,"")).join("")}${j?"":`<td rowspan="${x.p.length}" class="n b">–</td>`}</tr>`).join("")).join("")}</tbody></table></div>`}
+ return `<div class="g2">${d.cl.map(b=>{const vis={};const xs=orden27(b).filter(x=>!vis[x.e]&&(vis[x.e]=1)).sort((a,z)=>(z.pts??-1)-(a.pts??-1));return `<div>${head(b.n)}<table class="wt full"><thead><tr><th>Pos</th><th>Equipo</th><th>Nº</th><th>Pts</th></tr></thead><tbody>${xs.map((x,k)=>`<tr><td class="c${x.pts!=null&&!k?" b":""}">${x.pts!=null?k+1:"–"}</td><td>${eq27(x)}</td><td class="c">${num27(x,x.n)}</td><td class="n">${x.pts??"–"}</td></tr>`).join("")}</tbody></table></div>`}).join("")}</div>`;
 }
-/* botón hacia 2027 en la vista de temporadas */
-const _vt27=vistaTem;
-vistaTem=function(){_vt27();if(D.N27[st.g]){const f=$("#v .filtros");if(f){const b=document.createElement("button");b.className="hrk b27";b.textContent="Temporada "+D.N27[st.g].a+" ›";b.onclick=()=>{st.g27=st.g;ir("prox")};f.appendChild(b)}}
- const s=$("#s1");if(s)s.onchange=e=>{st.t=+e.target.value;st.pgj=null;vistaTem()};gOn(vistaTem)};
+function calendario27(g,d,mono){
+ if(!d.r.length)return `<p class="sub">Calendario por confirmar.</p>`;
+ const gan=(b,k)=>b.e.find(x=>x.res[k]&&x.res[k][0]=="1");
+ return `<div class="tw"><table class="wt full"><thead><tr><th>Rd</th><th>Carrera</th><th>Circuito</th><th>Fecha</th>${mono?"<th>Ganador</th><th>Equipo</th>":d.cl.map(b=>`<th><i class="cdot" style="background:${b.c||cc(b.n)}"></i>${esc(b.n)}</th>`).join("")}</tr></thead><tbody>${d.r.map((r,k)=>{const c=cir27(g,r);
+  return `<tr><td class="c">${k+1}</td><td class="nw"><a href="#" class="pl" data-r27="${k}">${esc(gp27(g,k))}</a></td><td>${c?`<a href="#" class="pl" data-ci="${esc(c)}">${esc(c)}</a>`:"–"}</td><td class="nw">–</td>${mono?"<td></td><td></td>":d.cl.map(b=>{const w=gan(b,k);return w?`<td>${w.p.filter(hay).map(p=>p[0]>=0?`<a href="#" class="pl" data-pi="${p[0]}">${esc(ape27(p))}</a>`:esc(ape27(p))).join(" / ")}<div class="sub">${num27(w,w.n)} ${eq27(w,"m")}</div></td>`:"<td></td>"}).join("")}</tr>`}).join("")}</tbody></table></div>`;
+}
+function pilotos27(g,d,mono){
+ if(!d.cl.length)return `<p class="sub">Inscritos por confirmar.</p>`;
+ return d.cl.map(b=>(mono?"":head(b.n))+`<div class="tw"><table class="wt full"><thead><tr><th>Piloto</th><th>Nº y equipo</th><th>Coche</th><th>Rondas</th><th>Carr.</th><th>Mejor</th><th>Pos</th><th>Pts</th><th>Nota</th></tr></thead><tbody>${orden27(b).flatMap(x=>x.p.map(p=>{
+   const hechas=x.res.map((r,k)=>r?k+1:0).filter(Boolean),best=x.res.filter(r=>r&&/^\d+$/.test(r[0])).map(r=>+r[0]).sort((a,z)=>a-z)[0];
+   return `<tr><td class="nw">${pil27(p)}</td><td class="nw">${num27(x,mono?p[3]:x.n)} ${eq27(x,"m")}</td><td class="nw">${coc27(x)}</td><td class="c nw">${hechas.length?rangos(hechas):"–"}</td><td class="c">${hechas.length||"–"}</td>${best?cel27(x,[String(best),0],""):`<td class="c">–</td>`}<td class="c b">${x.pos??"–"}</td><td class="n">${x.pts??"–"}</td><td class="c"><span class="sub">–</span></td></tr>`})).join("")}</tbody></table></div>`).join("");
+}
+const filtros27=extra=>`<div class="filtros">${gSel()}<select id="s1" aria-label="Temporada">${tOpts()}</select>${extra||""}</div>`;
+const eventos27=f=>{$("#s1").onchange=e=>{st.t=+e.target.value;st.c=null;st.pgj=null;f()};gOn(f);
+ $("#v").querySelectorAll("[data-r27]").forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();st.r27=+a.dataset.r27;st.cl="";ir("res")})};
+function temporada27(){
+ const g=st.g,d=D.N27[g],mono=["F1","F2","F3","FE","INDYCAR","NXT"].includes(g);
+ let h=filtros27()+`<p class="sub">Temporada ${d.r.length&&d.cl.some(b=>b.e.some(x=>x.res.length))?"en juego":"sin empezar"}: todavía no cuenta para notas ni récords.</p>
+ <details open><summary><b>Clasificación de pilotos</b><div class="sub solo-movil">Desliza la tabla hacia la derecha para ver todas las carreras</div></summary>${dc(matriz27(g,d,mono))}</details>
+ <details><summary><b>${mono?(g=="F1"?"Campeonato de constructores":"Campeonato de equipos"):"Clasificación de equipos"}</b></summary>${dc(equipos27(g,d,mono))}</details>
+ <details open><summary><b>Calendario y ganadores</b><div class="sub">Pulsa una carrera para ver su clasificación completa</div></summary>${dc(calendario27(g,d,mono))}</details>
+ <details><summary><b>Pilotos y equipos</b><div class="sub">Todos los inscritos, con su número y equipo</div></summary>${dc(pilotos27(g,d,mono))}</details>`;
+ $("#v").innerHTML=h;eventos27(()=>vistaTem());
+}
+function carrera27(){
+ const g=st.g,d=D.N27[g],mono=["F1","F2","F3","FE","INDYCAR","NXT"].includes(g);
+ if(!d.r.length){$("#v").innerHTML=filtros27()+`<p class="vacio">Calendario por confirmar.</p>`;eventos27(()=>vistaRes());return}
+ if(!(st.r27<d.r.length))st.r27=0;const k=st.r27,c=cir27(g,d.r[k]);
+ const corrida=d.cl.some(b=>b.e.some(x=>x.res[k]));
+ const cls=d.cl.map(b=>b.n).filter(Boolean);if(st.cl&&!cls.includes(st.cl))st.cl="";
+ const pos=x=>x.res[k]&&/^\d+$/.test(x.res[k][0])?+x.res[k][0]:999;
+ $("#v").innerHTML=filtros27(`<select id="s2" aria-label="Carrera">${opt(d.r.map((r,j)=>[j,r+" · "+gp27(g,j)]),k)}</select>${cls.length>1?`<select id="s3" aria-label="Clase">${opt([["","Todas las clases"]].concat(cls.map(x=>[x,x])),st.cl)}</select>`:""}`)+
+ `<div class="rcab"><h2>${esc(gp27(g,k))} ${N27N(g)}</h2><p class="sub">Ronda ${k+1} de ${d.r.length}${c?` · <a href="#" class="pl" data-ci="${esc(c)}">${esc(c)}</a>`:""}${corrida?"":" · sin disputar"}</p></div>`+
+ d.cl.filter(b=>!st.cl||b.n==st.cl).map(b=>`<div class="cb">${mono?"":head(b.n)}<div class="tw"><table class="wt full"><thead><tr><th>Pos</th><th>Nº</th><th>${mono?"Piloto":"Pilotos"}</th><th>Equipo</th>${mono?"":"<th>Coche</th>"}</tr></thead><tbody>${b.e.slice().sort((a,z)=>pos(a)-pos(z)).flatMap(x=>(mono?x.p.map(p=>[[p],p[3]]):[[x.p.filter(hay),x.n]]).map(([ps,n])=>`<tr><td class="c${pos(x)===1?" b":""}">${esc(x.res[k]?x.res[k][0]:"–")}</td><td class="c">${num27(x,n)}</td><td>${ps.length?ps.map(p=>pil27(p)).join("<br>"):PC}</td><td>${eq27(x)}</td>${mono?"":`<td>${coc27(x)}</td>`}</tr>`)).join("")}</tbody></table></div></div>`).join("")+(d.cl.length?"":`<p class="sub">Inscritos por confirmar.</p>`);
+ eventos27(()=>vistaRes());
+ $("#s2").onchange=e=>{st.r27=+e.target.value;carrera27()};
+ if($("#s3"))$("#s3").onchange=e=>{st.cl=e.target.value;carrera27()};
+}
+const _vt27=vistaTem,_vr27=vistaRes;
+vistaTem=function(){if(st.t<0){st.g=G27(st.t);temporada27()}else _vt27()};
+vistaRes=function(){if(st.t<0){st.g=G27(st.t);carrera27()}else _vr27()};
+setTimeout(()=>D.N27G.forEach(g=>IDX.push({t:"tem",id:ID27(g),g,lab:CATN(g)+" "+N27N(g),k:norm(g+" "+cinfo(g).k+" "+CATN(g)+" "+N27N(g)+" 2027 temporada")})),0);
 
 /* ===== Fotos de piloto. Fijas (carpeta fotos/) y, dentro del artifact, subidas desde la propia ficha. ===== */
 const FOTOS={"a-j-allmendinger": "fotos/a-j-allmendinger.jpg?v=1d484854", "alessandro-pier-guidi": "fotos/alessandro-pier-guidi.jpg?v=0d58bb08", "alessio-rovera": "fotos/alessio-rovera.jpg?v=1a4ec7e9", "alex-albon": "fotos/alex-albon.jpg?v=e0d2d4c0", "alex-lynn": "fotos/alex-lynn.jpg?v=7b4f6ee5", "alex-palou": "fotos/alex-palou.jpg?v=3932b3fe", "alex-quinn": "fotos/alex-quinn.jpg?v=30bc694a", "alex-riberas": "fotos/alex-riberas.jpg?v=b813a409", "andre-lotterer": "fotos/andre-lotterer.jpg?v=3598b5cd", "antonio-felix-da-costa": "fotos/antonio-felix-da-costa.jpg?v=f92112f0", "antonio-fuoco": "fotos/antonio-fuoco.jpg?v=0c032d9c", "antonio-garcia": "fotos/antonio-garcia.jpg?v=b5b1772a", "antonio-giovinazzi": "fotos/antonio-giovinazzi.jpg?v=281b592f", "arvid-lindblad": "fotos/arvid-lindblad.jpg?v=41022304", "augusto-farfus": "fotos/augusto-farfus.jpg?v=fb5aaaf5", "brendon-hartley": "fotos/brendon-hartley.jpg?v=eb5a835e", "carlos-sainz": "fotos/carlos-sainz.jpg?v=4abcd681", "charles-leclerc": "fotos/charles-leclerc.jpg?v=3ea66684", "charles-milesi": "fotos/charles-milesi.jpg?v=5d098ab9", "colin-braun": "fotos/colin-braun.jpg?v=d55e950a", "colton-herta": "fotos/colton-herta.jpg?v=5234caae", "connor-de-phillippi": "fotos/connor-de-phillippi.jpg?v=7fe2a79d", "connor-zilisch": "fotos/connor-zilisch.jpg?v=7c02d1b2", "dani-juncadella": "fotos/dani-juncadella.jpg?v=60c2cdd3", "davide-rigon": "fotos/davide-rigon.jpg?v=0c4aebda", "dries-vanthoor": "fotos/dries-vanthoor.jpg?v=966d2ddf", "earl-bamber": "fotos/earl-bamber.jpg?v=3a17b149", "eduardo-barrichello": "fotos/eduardo-barrichello.jpg?v=fc79cb2a", "esteban-masson": "fotos/esteban-masson.jpg?v=87a9c4ba", "esteban-ocon": "fotos/esteban-ocon.jpg?v=36e15151", "felipe-nasr": "fotos/felipe-nasr.jpg?v=db5e7ad0", "ferdinand-habsburg": "fotos/ferdinand-habsburg.jpg?v=3ff2cd5d", "fernando-alonso": "fotos/fernando-alonso.jpg?v=cc4abfd0", "filipe-albuquerque": "fotos/filipe-albuquerque.jpg?v=dc150937", "francesco-castellacci": "fotos/francesco-castellacci.jpg?v=6d2764e1", "franco-colapinto": "fotos/franco-colapinto.jpg?v=1c1460a4", "frederic-makowiecki": "fotos/frederic-makowiecki.jpg?v=c9c52ed7", "frederik-vesti": "fotos/frederik-vesti.jpg?v=6a9045cf", "gabriel-bortoleto": "fotos/gabriel-bortoleto.jpg?v=d1e9589b", "george-russell": "fotos/george-russell.jpg?v=9774d1a3", "harry-tincknell": "fotos/harry-tincknell.jpg?v=4be1d316", "isack-hadjar": "fotos/isack-hadjar.jpg?v=e80a9fef", "jack-aitken": "fotos/jack-aitken.jpg?v=dabd8b58", "james-calado": "fotos/james-calado.jpg?v=68367946", "jonny-adam": "fotos/jonny-adam.jpg?v=f4064315", "jonny-edgar": "fotos/jonny-edgar.jpg?v=93003765", "jordan-taylor": "fotos/jordan-taylor.jpg?v=a4eac583", "jose-maria-lopez": "fotos/jose-maria-lopez.jpg?v=0bd1a03e", "jules-gounon": "fotos/jules-gounon.jpg?v=96d4561e", "julien-andlauer": "fotos/julien-andlauer.jpg?v=bcbbe9ea", "kakunoshin-ohta": "fotos/kakunoshin-ohta.jpg?v=aec2eb79", "kamui-kobayashi": "fotos/kamui-kobayashi.jpg?v=8f02b1ca", "kaylen-frederick": "fotos/kaylen-frederick.jpg?v=4227d87e", "kevin-estre": "fotos/kevin-estre.jpg?v=06307589", "kevin-magnussen": "fotos/kevin-magnussen.jpg?v=ec9e6428", "kimi-antonelli": "fotos/kimi-antonelli.jpg?v=0e83e35d", "lance-stroll": "fotos/lance-stroll.jpg?v=a376f0a2", "lando-norris": "fotos/lando-norris.jpg?v=81e00fe7", "laurens-vanthoor": "fotos/laurens-vanthoor.jpg?v=6e8cbce7", "laurin-heinrich": "fotos/laurin-heinrich.jpg?v=54c1e280", "lewis-hamilton": "fotos/lewis-hamilton.jpg?v=78dae459", "liam-lawson": "fotos/liam-lawson.jpg?v=35b6c58d", "logan-sargeant": "fotos/logan-sargeant.jpg?v=eff8776c", "loic-duval": "fotos/loic-duval.jpg?v=82264608", "louis-deletraz": "fotos/louis-deletraz.jpg?v=30d8725d", "malthe-jakobsen": "fotos/malthe-jakobsen.jpg?v=59045085", "marco-sorensen": "fotos/marco-sorensen.jpg?v=5954fc47", "marco-wittmann": "fotos/marco-wittmann.jpg?v=653c3c30", "mathieu-jaminet": "fotos/mathieu-jaminet.jpg?v=4966125e", "mathys-jaubert": "fotos/mathys-jaubert.jpg?v=bc0a3c3d", "matt-campbell": "fotos/matt-campbell.jpg?v=1449eed5", "max-verstappen": "fotos/max-verstappen.jpg?v=09c3b43e", "michael-schumacher": "fotos/michael-schumacher.jpg?v=a196ae15", "miguel-molina": "fotos/miguel-molina.jpg?v=4e4e5f1e", "mike-conway": "fotos/mike-conway.jpg?v=94571f6c", "neil-verhagen": "fotos/neil-verhagen.jpg?v=078b53e9", "nick-cassidy": "fotos/nick-cassidy.jpg?v=69f08f09", "nick-yelloly": "fotos/nick-yelloly.jpg?v=21959205", "nicklas-nielsen": "fotos/nicklas-nielsen.jpg?v=d0808c06", "nico-hulkenberg": "fotos/nico-hulkenberg.jpg?v=94d40dfc", "nico-muller": "fotos/nico-muller.jpg?v=a67bbe22", "nico-pino": "fotos/nico-pino.jpg?v=b3d07f86", "nicolas-varrone": "fotos/nicolas-varrone.jpg?v=18fcd546", "norman-nato": "fotos/norman-nato.jpg?v=3fab8da3", "nyck-de-vries": "fotos/nyck-de-vries.jpg?v=5b41ea83", "oliver-bearman": "fotos/oliver-bearman.jpg?v=52e51f24", "oscar-piastri": "fotos/oscar-piastri.jpg?v=98e1cd23", "paul-di-resta": "fotos/paul-di-resta.jpg?v=ebce7b4a", "paul-loup-chatin": "fotos/paul-loup-chatin.jpg?v=bc39ed7b", "phil-hanson": "fotos/phil-hanson.jpg?v=543ed13d", "philipp-eng": "fotos/philipp-eng.jpg?v=f1d53799", "pierre-gasly": "fotos/pierre-gasly.jpg?v=d037e512", "pipo-derani": "fotos/pipo-derani.jpg?v=3bcb5fdb", "rafael-camara": "fotos/rafael-camara.jpg?v=2985bdd8", "raffaele-marciello": "fotos/raffaele-marciello.jpg?v=1c3c478b", "rene-rast": "fotos/rene-rast.jpg?v=af6ad3fe", "renger-van-der-zande": "fotos/renger-van-der-zande.jpg?v=549fae1b", "riccardo-pera": "fotos/riccardo-pera.jpg?v=19b87527", "richard-lietz": "fotos/richard-lietz.jpg?v=b6dca577", "ricky-taylor": "fotos/ricky-taylor.jpg?v=1f9d23f5", "robert-kubica": "fotos/robert-kubica.jpg?v=57bd3755", "robin-frijns": "fotos/robin-frijns.jpg?v=d5ce1d39", "roman-de-angelis": "fotos/roman-de-angelis.jpg?v=cdf2eb9c", "ross-gunn": "fotos/ross-gunn.jpg?v=b5009e85", "ryo-hirakawa": "fotos/ryo-hirakawa.jpg?v=ada05929", "scott-dixon": "fotos/scott-dixon.jpg?v=44767f7a", "sean-gelael": "fotos/sean-gelael.jpg?v=947be6d6", "sebastien-bourdais": "fotos/sebastien-bourdais.jpg?v=675128c4", "sebastien-buemi": "fotos/sebastien-buemi.jpg?v=640c5f1b", "sergio-perez": "fotos/sergio-perez.jpg?v=23828847", "sheldon-van-der-linde": "fotos/sheldon-van-der-linde.jpg?v=2b00d996", "stoffel-vandoorne": "fotos/stoffel-vandoorne.jpg?v=9ced7206", "theo-pourchaire": "fotos/theo-pourchaire.jpg?v=cd15312e", "tijmen-van-der-helm": "fotos/tijmen-van-der-helm.jpg?v=e21d8d4c", "tom-blomqvist": "fotos/tom-blomqvist.jpg?v=aec97694", "tom-gamble": "fotos/tom-gamble.jpg?v=f28cc549", "valtteri-bottas": "fotos/valtteri-bottas.jpg?v=171f7590", "victor-martins": "fotos/victor-martins.jpg?v=95a65ce4", "will-stevens": "fotos/will-stevens.jpg?v=d53d1bc2", "yifei-ye": "fotos/yifei-ye.jpg?v=7695c002", "yuki-tsunoda": "fotos/yuki-tsunoda.jpg?v=cd9da61b"};            // slug -> ruta de las fotos fijas
@@ -1891,8 +1930,7 @@ function buscar(q,solo,max=10){
 }
 function abrir(x){
  if(x.t=="cat"&&VACIAS.includes(x.g))ir("aslmc");
- else if(x.t=="cat"){st.g=x.g;st.t=ultima(x.g);st.c=null;st.cl="";ir("tem")}
- else if(x.t=="prox"){st.g27=x.g;ir("prox")}
+ else if(x.t=="cat"){st.g=x.g;st.t=abreT(x.g);st.c=null;st.cl="";ir("tem")}
  else if(x.t=="tem"){st.g=x.g;st.t=x.id;st.c=null;st.cl="";ir("tem")}
  else if(x.t=="eq"){st.eq=x.e;st.efrom="ini";ir("eq")}
  else if(x.t=="ci"){st.ci=x.ci;st.cfrom="ini";ir("cir")}
@@ -1916,15 +1954,15 @@ function familias(){
  return fs;
 }
 function vistaIni(){
- const anios=g=>{const ts=D.T.filter(t=>t.g==g);return VACIAS.includes(g)||!ts.length?"Temporada 2027":`${YT(ts[0].id)}–${YT(ts[ts.length-1].id)} · ${ts.length} temporada${ts.length>1?"s":""}`};
+ const anios=g=>{const ts=D.T.filter(t=>t.g==g);const x=D.N27G.includes(g)?1:0,n=ts.length+x;return !ts.length?"2027 · 1 temporada":`${YT(ts[0].id)}–${x?2027:YT(ts[ts.length-1].id)} · ${n} temporada${n>1?"s":""}`};
  const FS=familias();FS.forEach((f,x)=>{if(!PISO[x])PISO[x]={v:f.b,h:0}});
- const combo=copia=>{const tab=copia?' tabindex="-1"':"",anos=g=>{const ts=D.T.filter(t=>t.g==g);return `${YT(ts[0].id)}–${YT(ts[ts.length-1].id)}`};
+ const combo=copia=>{const tab=copia?' tabindex="-1"':"",anos=g=>{const ts=D.T.filter(t=>t.g==g);return `${YT(ts[0].id)}–${D.N27G.includes(g)?2027:YT(ts[ts.length-1].id)}`};
   const z=(cl,abre,img,pie)=>`<button type="button" class="${cl}" data-abre="${abre}" aria-label="${img}"${tab}><img src="${D.LP[img]}" alt="${img}">${pie?`<small>${pie}</small>`:""}</button>`;
   return `<div class="cat combo" data-g="F2" style="--c:${cinfo("F2").c}"${copia?' aria-hidden="true"':""}>${z("z-f2","F2","F2","F2/GP2 · "+anos("F2"))}<span class="barra"></span><div class="abajo">${z("z-gp2","F2","GP2","")}<span class="barrav"></span>${z("z-f3000","F3000","F3000",anos("F3000"))}</div></div>`};
  const cuadro=(g,copia)=>{if(g=="F2")return combo(copia);const c=cinfo(g);return `<button class="cat" data-g="${esc(g)}" style="--c:${c.c}" aria-label="${esc(c.nom)}"${copia?' aria-hidden="true" tabindex="-1"':""}><span class="lg">${c.lg}</span><span class="cn">${esc(c.nom)}</span><span class="cy">${anios(g)}</span></button>`};
  const columna=(f,x,copia)=>`<div class="col" data-fam="${x}"><div class="pista${f.l.length>1?" varios":""}">${f.l.map(n=>`<div class="piso${n.length>1?" par":""}">${n.map(g=>cuadro(g,copia)).join("")}</div>`).join("")}</div>${f.l.length>1?'<button class="sube" data-v="-1" tabindex="-1"></button><button class="baja" data-v="1" tabindex="-1"></button>':""}</div>`;
  $("#v").innerHTML=`<div class="home"><div class="hmarca"><img src="${document.querySelector('.marca img').src}" alt="" width="72" height="72"><div><b>Garaje 27</b><span>Resistencia, Fórmula 1, IndyCar, DTM, Fórmula E, F2, F3000, World Series, Indy NXT, F3, ELMS, Michelin Le Mans Cup, Asian Le Mans Series, Asian Le Mans Cup, IMSA, Le Mans Series y ALMS · resultados, récords y notas</span></div></div><div class="hs"><input id="hq" type="search" autocomplete="off" placeholder="Busca piloto, equipo, categoría o año" aria-label="Buscar piloto, categoría o año"><div id="hr" class="hres" role="listbox"></div></div>
- <div class="esc"><button class="ar" id="ap" aria-label="Categoría anterior">‹</button><div class="trk" id="trk">${[0,1,2].map(k=>FS.map((f,x)=>columna(f,x,k!=1)).join("")).join("")}</div><button class="ar" id="an" aria-label="Categoría siguiente">›</button></div><button class="hpdd" data-go="pdd"><span>Piloto del día</span><b>¿Quién es hoy? ›</b></button><div class="hlinks"><button class="hrk h27" data-go="prox">Temporada 2027 ›</button><button class="hrk" data-go="cum">Hoy cumplen años ›</button><button class="hrk" data-go="tal">Tal día como hoy ›</button></div></div>`;
+ <div class="esc"><button class="ar" id="ap" aria-label="Categoría anterior">‹</button><div class="trk" id="trk">${[0,1,2].map(k=>FS.map((f,x)=>columna(f,x,k!=1)).join("")).join("")}</div><button class="ar" id="an" aria-label="Categoría siguiente">›</button></div><button class="hpdd" data-go="pdd"><span>Piloto del día</span><b>¿Quién es hoy? ›</b></button><div class="hlinks"><button class="hrk" data-go="cum">Hoy cumplen años ›</button><button class="hrk" data-go="tal">Tal día como hoy ›</button></div></div>`;
  const q=$("#hq"),hr=$("#hr");let res=[],sel=0;
  const pinta=()=>{res=buscar(q.value);sel=0;
   if(!q.value.trim()){hr.innerHTML="";return}
@@ -1971,7 +2009,7 @@ const mkSl=arr=>{const sl=[],ix={};arr.forEach((n,i)=>{const s=SLUG(n)||"x"+i;le
 const [PSL,PSI]=mkSl(D.P),[ESL,ESI]=mkSl(D.EQ.map(x=>x[0]));
 const VURL={res:"carreras",rec:"records",pdd:"piloto-del-dia",cum:"cumpleanos",tal:"tal-dia-como-hoy",equ:"equipos",aslmc:"asian-le-mans-cup"};
 function urlDe(v){const b=location.pathname+location.search;let h="";
- try{h=v=="pil"?(st.pi!=null?"piloto/"+PSL[st.pi]:"pilotos"):v=="eq"?"equipo/"+ESL[st.eq]:v=="tem"?"temporada/"+st.g.toLowerCase()+"/"+SLUG(TN(st.t)):v=="prox"?(st.g27=="ASLMC"?"asian-le-mans-cup":"2027/"+st.g27.toLowerCase()):VURL[v]||""}catch(e){}
+ try{h=v=="pil"?(st.pi!=null?"piloto/"+PSL[st.pi]:"pilotos"):v=="eq"?"equipo/"+ESL[st.eq]:v=="tem"?"temporada/"+st.g.toLowerCase()+"/"+SLUG(TN(st.t)):VURL[v]||""}catch(e){}
  return h?b+"#"+h:b}
 let ULTST=null;   // estado de la vista que se ve ahora (para «Volver», aunque el clic ya haya cambiado st)
 const marca=()=>{ULTST=JSON.parse(JSON.stringify(st));try{if(st.v)history.replaceState(history.state||{g27:0},"",urlDe(st.v))}catch(e){}};
@@ -1980,8 +2018,8 @@ function ruta(inicio){
  if(h[0]=="piloto"&&h[1] in PSI){st.pi=PSI[h[1]];st.from="ini";v="pil"}
  else if(h[0]=="pilotos"){st.pi=null;st.from="";v="pil"}
  else if(h[0]=="equipo"&&h[1] in ESI){st.eq=ESI[h[1]];st.efrom="ini";v="eq"}
- else if(h[0]=="temporada"){const g=D.G.find(g=>g.toLowerCase()==h[1]);if(g){const t=D.T.find(t=>t.g==g&&SLUG(TN(t.id))==h[2]);st.g=g;st.t=t?t.id:ultima(g);st.c=null;st.cl="";v="tem"}}
- else if(h[0]=="2027"){const g=D.N27G.find(g=>g.toLowerCase()==h[1]);st.g27=g||"F1";v="prox"}
+ else if(h[0]=="temporada"){const g=CARR.find(g=>g.toLowerCase()==h[1]);if(g){const t=D.T.find(t=>t.g==g&&SLUG(TN(t.id))==h[2]);st.g=g;st.t=t?t.id:D.N27G.includes(g)&&h[2]==SLUG(N27N(g))?ID27(g):abreT(g);st.c=null;st.cl="";v="tem"}}
+ else if(h[0]=="2027"){const g=D.N27G.find(g=>g.toLowerCase()==h[1])||"F1";st.g=g;st.t=ID27(g);v="tem"}
  else{const k=Object.keys(VURL).find(k=>VURL[k]==h[0]);if(k)v=k}
  ir(v,inicio?undefined:2);
 }
@@ -1994,10 +2032,10 @@ function foto(){const v=$("#v");return {st:ULTST&&ULTST.v==st.v?ULTST:JSON.parse
 function ir(v,volviendo){
  if(!LISTO&&v!="ini"){ESPERA=()=>ir(v,volviendo);$("#v").innerHTML=pintaCarga();document.body.classList.remove("home");return}
  if(!volviendo&&st.v){PILA.push(foto());if(PILA.length>60)PILA.shift();try{history.pushState({g27:PILA.length},"",urlDe(v))}catch(e){}}
- if(v=="aslmc"){st.g27="ASLMC";v="prox"}
- st.v=v;document.body.classList.toggle("home",v=="ini");document.body.classList.toggle("ancho",v=="tem"||v=="pil"||v=="prox");
- document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v==(v=="eq"?"equ":v=="prox"?"tem":v)));
- ({prox:vistaProx,ini:vistaIni,tem:vistaTem,res:vistaRes,pil:vistaPil,rank:vistaRank,equ:vistaEqu,eq:fichaEq,cir:vistaCir,rec:vistaRec,pdd:()=>vistaPortada(pilotoDia),cum:()=>vistaPortada(cumples),tal:()=>vistaPortada(talDia)})[v]();
+ if(v=="aslmc"){st.g="ASLMC";st.t=ID27("ASLMC");v="tem"}
+ st.v=v;document.body.classList.toggle("home",v=="ini");document.body.classList.toggle("ancho",v=="tem"||v=="pil");
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v==(v=="eq"?"equ":v)));
+ ({ini:vistaIni,tem:vistaTem,res:vistaRes,pil:vistaPil,rank:vistaRank,equ:vistaEqu,eq:fichaEq,cir:vistaCir,rec:vistaRec,pdd:()=>vistaPortada(pilotoDia),cum:()=>vistaPortada(cumples),tal:()=>vistaPortada(talDia)})[v]();
  pintaFlags();marca();
  if(volviendo!==true)window.scrollTo(0,0);
 }
@@ -2033,7 +2071,7 @@ function fallo(m){FALLO=m;$("#v").innerHTML=pintaCarga();document.body.classList
 function arranca(){try{initR();__P="listos";quitaDiag()}catch(e){fallo("Error: "+(e&&e.message||e))}}
 window.onD2=arranca;
 const quitaDiag=()=>{const c=$("#diag");if(c&&!__E.length)c.remove()};
-function cargaPorScript(n){const s=document.createElement("script");s.src="d2.41dcf3b604.js"+(n&&enPages?"?r="+n:"");s.async=true;
+function cargaPorScript(n){const s=document.createElement("script");s.src="d2.a2849327db.js"+(n&&enPages?"?r="+n:"");s.async=true;
  s.onload=()=>{if(!window.D2)fallo("El archivo de resultados llegó incompleto o no se pudo leer.")};
  s.onerror=()=>{s.remove();if(n<2){setTimeout(()=>cargaPorScript(n+1),1500);return}fallo("No se descarga el archivo de resultados. Revisa la conexión.")};
  document.head.appendChild(s)}
@@ -2041,7 +2079,7 @@ function cargaPorScript(n){const s=document.createElement("script");s.src="d2.41
 function cargaD2(n){const x=new XMLHttpRequest();let ult=Date.now(),fin=false;
  const otra=m=>{if(fin)return;fin=true;clearInterval(vig);__P=m;__pinta();if(n<2)cargaD2(n+1);else cargaPorScript(0)};
  const vig=setInterval(()=>{if(Date.now()-ult>20000){x.abort();otra("parada, reintentando")}},2000);
- x.open("GET","d2.41dcf3b604.js"+(n?"?r="+n:""));
+ x.open("GET","d2.a2849327db.js"+(n?"?r="+n:""));
  x.onprogress=e=>{ult=Date.now();__P="descargando "+(e.loaded/1048576).toFixed(1)+" MB (intento "+(n+1)+")";if($("#diag"))__pinta()};
  x.onerror=()=>otra("error de red");
  x.onload=()=>{if(fin)return;if(x.status!==200){otra("respuesta "+x.status);return}fin=true;clearInterval(vig);
